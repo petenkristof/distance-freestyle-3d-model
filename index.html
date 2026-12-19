@@ -524,7 +524,7 @@ function updWave(){const p=wgeo.attributes.position;for(let i=0;i<p.count;i++){c
    const y=waveH(x,z)-.005-Math.pow(R(),1.6)*.15*f;pp.setXYZ(n,x,y,z);AER.userData.base[n]=y;n++;}
   AER.geometry.setDrawRange(0,n);pp.needsUpdate=true;AER.visible=WAVE.on;}}
 const AERN=2600,AER=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(AERN*3),3)),
- new THREE.PointsMaterial({color:0xf2fbff,size:.014,map:bubSprite(),transparent:true,opacity:.55,depthWrite:false,alphaTest:.02}));AER.userData.base=new Float32Array(AERN);scene.add(AER);
+ new THREE.PointsMaterial({color:0xf2fbff,size:.04,map:bubSprite(),transparent:true,opacity:.55,depthWrite:false,alphaTest:.02}));AER.userData.base=new Float32Array(AERN);scene.add(AER);
 const waterUniforms={uV:{value:1.2},uOn:{value:1}};
 function waterline(mat){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,waterUniforms);
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -755,19 +755,26 @@ function humanApply(o){const simple=st.body==='simple'||!RIGS[st.body];
   const fd=tip.clone().sub(an).normalize(),upv=Dr(rotX(V(0,1,0),o.hroll)),sole=upv.sub(fd.clone().multiplyScalar(upv.dot(fd)));
   setBone(h.ul,hip,kn.clone().sub(hip),kc);setBone(h.lg,kn,an.clone().sub(kn),kc);setBone(h.ft,an,fd,sole);}
 }
-const NB=700,bgeo=[0,1].map(()=>new THREE.BufferGeometry()),bpos=new Float32Array(NB*3),bage=new Float32Array(NB).fill(9),brise=new Float32Array(NB),bdrag=new Float32Array(NB),bvz=new Float32Array(NB),bbig=new Uint8Array(NB);
+const NB=1400,bgeo=[0,1].map(()=>new THREE.BufferGeometry()),bpos=new Float32Array(NB*3),bage=new Float32Array(NB).fill(9),brise=new Float32Array(NB),bdrag=new Float32Array(NB),bvz=new Float32Array(NB),bbig=new Uint8Array(NB);
 const bposA=[new Float32Array(NB*3).fill(-50),new Float32Array(NB*3).fill(-50)];bgeo.forEach((g,k)=>g.setAttribute('position',new THREE.BufferAttribute(bposA[k],3)));
 const bubTex=bubSprite();
-const bub=new THREE.Group();[[.05,.85],[.08,.8]].forEach(([sz,op],k)=>{const p=new THREE.Points(bgeo[k],new THREE.PointsMaterial({color:0xf4fbff,size:sz,map:bubTex,transparent:true,opacity:op,depthWrite:false,alphaTest:.02}));p.frustumCulled=false;bub.add(p)});scene.add(bub);let bi=0,bacc=0;
+const bub=new THREE.Group();[[.08,.85],[.14,.8]].forEach(([sz,op],k)=>{const p=new THREE.Points(bgeo[k],new THREE.PointsMaterial({color:0xf4fbff,size:sz,map:bubTex,transparent:true,opacity:op,depthWrite:false,alphaTest:.02}));p.frustumCulled=false;bub.add(p)});scene.add(bub);let bi=0,bacc=0;
 // out-breath (visual, not measured): air leaves the mouth and nose as a stream of small bubbles; it spreads sideways round the head
 // (to the side the face is turned to, or both sides when face down), stays with the face at first (carried by the water moving with
 // the swimmer) and streams back along the neck, shoulder and chest as a white cloud (as seen from below in clear race footage) (the swimmer moves on through still water) and it rises; the explosive version ("blow") is a burst of larger
 // bubbles just before the mouth clears. Nothing comes out while the mouth is out of the water.
-function updBubbles(o,d){const a=airAt(T),v=speed(),M=o.mouthW,N=o.noseW;
+function updBubbles(o,d){if(!updBubbles.up){updBubbles.up={R:true,L:true};updBubbles.ent={R:9,L:9}}const a=airAt(T),v=speed(),M=o.mouthW,N=o.noseW;
  if(M&&a.f>0&&d>0){const blow=a.ph==='blow';bacc+=d*a.f*(blow?320:200);
   while(bacc>=1){bacc-=1;const nose=N&&!blow&&Math.random()<.3,src=nose?N:M;if(wet(src)>-.004)continue;
    const i=bi++%NB;bage[i]=0;bbig[i]=(blow?Math.random()<.45:Math.random()<.15)?1:0;brise[i]=bbig[i]?.30+.08*Math.random():.18+.08*Math.random();bdrag[i]=.05+.15*Math.random();{const sd=Math.abs(src.z)>.03?Math.sign(src.z):(Math.random()<.5?-1:1);bvz[i]=sd*(.10+.30*Math.random())}
    bpos[3*i]=src.x+(Math.random()-.5)*.012;bpos[3*i+1]=src.y+(Math.random()-.5)*.01;bpos[3*i+2]=src.z+(Math.random()-.5)*.012}}
+ // entry air (as in clear race footage): each hand drags a sleeve of bubbles under water as it enters; they cling along the hand and
+ // forearm for about a quarter second, trail back through the reach and catch and rise (visual, not measured)
+ if(d>0)for(const s of['R','L']){const a2=o[s];if(!a2)continue;const tip=body.localToWorld(a2.W.clone().add(a2.fing.clone().multiplyScalar(HAND))),wr=body.localToWorld(a2.W.clone()),el=body.localToWorld(a2.E.clone());
+  const was=updBubbles.up[s];const under=wet(tip)<0;if(was&&under)updBubbles.ent[s]=0;updBubbles.up[s]=!under;
+  if(under&&updBubbles.ent[s]<.28){updBubbles.ent[s]+=d;let n=d*420*(1-updBubbles.ent[s]/.28);while(n-->Math.random()){const u=Math.random(),src=u<.6?tip.clone().lerp(wr,u/.6):wr.clone().lerp(el,(u-.6)/.4);if(wet(src)>-.01)continue;
+   const i=bi++%NB;bage[i]=0;bbig[i]=Math.random()<.35?1:0;brise[i]=.22+.12*Math.random();bdrag[i]=.6+.3*Math.random();bvz[i]=(Math.random()-.5)*.1;
+   bpos[3*i]=src.x+(Math.random()-.5)*.03;bpos[3*i+1]=src.y+(Math.random()-.5)*.03;bpos[3*i+2]=src.z+(Math.random()-.5)*.03}}}
  for(let i=0;i<NB;i++){const k=bbig[i],q=bposA[k],r=bposA[1-k];r[3*i+1]=-50;
   if(bage[i]>1.6){q[3*i+1]=-50;continue}bage[i]+=d;
   bpos[3*i]-=v*d*(bdrag[i]+(1-bdrag[i])*Math.min(1,bage[i]*1.4));bpos[3*i+1]+=d*brise[i]*Math.min(1,.15+bage[i]*1.5);bpos[3*i+2]+=d*bvz[i]*Math.max(0,1-bage[i]*1.2)+(Math.random()-.5)*.006*(d>0);
