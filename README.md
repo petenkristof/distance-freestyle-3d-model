@@ -4,7 +4,7 @@ An animated 3D model of front crawl for distance swimming (400 m to 1500 m and o
 
 **Open the model:** https://petenkristof.github.io/distance-freestyle-3d-model/
 
-Play, step and orbit the swimmer. Presets for an ideal 1500 m stroke; models of what the major coaching and science books propose (Havriluk, Maglischo, Counsilman, Colwin, Gary Hall Sr hip-driven and shoulder-driven, Taormina, Swim Smooth, Hawke, Rushall) and the measured academic consensus; swim types; and styles traced from elite distance swimmers. Menus for kick, arm timing (IdC), breathing, head position, pull path, body and view.
+Play, step and orbit the swimmer. Presets for an ideal 1500 m stroke; measured elite 50, 100 and 200 m race models; models of what the major coaching and science books propose (Havriluk, Maglischo, Counsilman, Colwin, Gary Hall Sr hip-driven and shoulder-driven, Taormina, Swim Smooth, Hawke, Rushall) and the measured academic consensus; swim types; and styles traced from elite distance swimmers. Menus for kick, arm timing (IdC), breathing, head position, pull path, body and view.
 
 ## Sources and limits
 
