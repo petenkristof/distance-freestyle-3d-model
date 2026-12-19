@@ -16,7 +16,7 @@ h1{font-size:26px;margin:4px 0 2px}.sub{color:var(--mute);margin:0 0 8px;font-si
 .hudL b{font-size:20px;color:var(--acc)}
 #ang{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hudB{position:absolute;left:12px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.hudB div{display:flex;gap:6px}.hudB small{color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
+.hudB div{display:flex;gap:6px}.hudB small{color:#fff;font-size:12px;text-shadow:0 1px 3px #000}.hudB div small{align-self:center;margin-left:6px;font-variant-numeric:tabular-nums}
 .hudB button{background:#000a;color:#fff;border:1px solid #fff6;border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .hudB button:hover{border-color:#fff}
 .tag{position:absolute;right:12px;bottom:8px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;pointer-events:none;text-align:right}
@@ -69,7 +69,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
  <div class="tag" id="tag"></div>
- <div class="hudB"><small id="angnote"></small><div><button id="play2">Pause</button><button id="jlb">Joint lines: on</button><button id="angb">Angles: on</button></div></div>
+ <div class="hudB"><small id="angnote"></small><div><button data-dt="-0.5">◀ 0.5 s</button><button data-dt="-0.25">◀ 0.25 s</button><button data-dt="-0.02">◀ 20 ms</button><button id="play2">Pause</button><button data-dt="0.02">20 ms ▶</button><button data-dt="0.25">0.25 s ▶</button><button data-dt="0.5">0.5 s ▶</button><small id="tclock"></small></div><div><button id="jlb">Joint lines: on</button><button id="angb">Angles: on</button></div></div>
 </div>
 <div class="read" id="read"></div>
 <canvas id="chart" width="1400" height="150"></canvas>
@@ -756,12 +756,19 @@ for(const c of document.querySelectorAll('.planechk'))c.onchange=e=>{PLANES.chil
 $('wavechk').onchange=e=>{WAVE.on=e.target.checked;waterUniforms.uOn.value=WAVE.on?1:0;wave.visible=WAVE.on;surf.visible=!WAVE.on;updWave()};
 $('asym').onchange=e=>{st.asym=e.target.checked;st.preset='';sync()};
 $('play').onclick=()=>{st.play=!st.play;sync()};$('play2').onclick=()=>{st.play=!st.play;sync()};
+// frame stepping as in video analysis (Kinovea): back or forward by 20 ms (one frame at 50 fps), 0.25 s or 0.5 s of swim time; arrow keys = 20 ms, Shift = 0.25 s, Alt = 0.5 s, Space = play/pause
+function stepBy(dt){st.play=false;simT+=dt;T+=dt*st.sr/60;sync()}
+for(const b of document.querySelectorAll('.hudB button[data-dt]'))b.onclick=()=>stepBy(+b.dataset.dt);
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepBy((e.key==='ArrowLeft'?-1:1)*(e.altKey?.5:e.shiftKey?.25:.02))}
+ else if(e.key===' '){e.preventDefault();st.play=!st.play;sync()}});
 st.ang=true;st.jl=true;for(const [b,k] of [['angb','ang'],['angm','ang'],['jlb','jl'],['jlm','jl']])$(b).onclick=()=>{st[k]=!st[k];sync()};
 // ---------- joint angles (side and head-on views): measured in the picture, as on video ----------
 const angC=$('ang'),actx=angC.getContext('2d');
 function drawAngles(o){const w=angC.clientWidth,h=angC.clientHeight,r=Math.min(2,devicePixelRatio||1);
  if(angC.width!==Math.round(w*r)||angC.height!==Math.round(h*r)){angC.width=Math.round(w*r);angC.height=Math.round(h*r)}
  actx.setTransform(r,0,0,r,0,0);actx.clearRect(0,0,w,h);
+ {const cy=60/st.sr;$('tclock').textContent=(wrap(T)*cy).toFixed(2)+' s of '+cy.toFixed(2)+' s cycle · '+Math.round(wrap(T)*100)+' %'}
  const vw=st.view==='side'||st.view==='front';
  const any=st.ang||st.jl;$('angnote').textContent=!any?'':!vw?'Joint lines and angles show in the Side and Head-on views':st.ang?'Joint angles as seen in this view (2D, as on video)':'';
  if(!any||!vw||!o)return;
