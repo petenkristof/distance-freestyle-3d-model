@@ -685,7 +685,7 @@ function addMouth(g,pos,nv,top){const X=i=>pos[i*3],Y=i=>pos[i*3+1],Z=i=>pos[i*3
  F.c0=F.lip.map(L=>L.map(i=>[g.attributes.color.getX(i),g.attributes.color.getY(i),g.attributes.color.getZ(i)]));
  g.userData.face=F}
 // round bubble sprite: clear middle, bright rim (as air bubbles look under water)
-function bubSprite(){if(bubSprite.t)return bubSprite.t;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,4,32,32,30);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.7,'rgba(255,255,255,.55)');g.addColorStop(.85,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return bubSprite.t=new THREE.CanvasTexture(c)}
+function bubSprite(){if(bubSprite.t)return bubSprite.t;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,4,32,32,30);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(.7,'rgba(255,255,255,.75)');g.addColorStop(.85,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return bubSprite.t=new THREE.CanvasTexture(c)}
 // skinned vertex in world space (three r1xx has no getVertexPosition here)
 const _sv=new THREE.Vector3(),_sa=new THREE.Vector3(),_sm=new THREE.Matrix4(),_st=new THREE.Vector3();
 function skinW(mesh,i){const g=mesh.geometry,p=g.attributes.position,si=g.attributes.skinIndex.array,sw=g.attributes.skinWeight.array,sk=mesh.skeleton;
@@ -757,21 +757,22 @@ function humanApply(o){const simple=st.body==='simple'||!RIGS[st.body];
   const fd=tip.clone().sub(an).normalize(),upv=Dr(rotX(V(0,1,0),o.hroll)),sole=upv.sub(fd.clone().multiplyScalar(upv.dot(fd)));
   setBone(h.ul,hip,kn.clone().sub(hip),kc);setBone(h.lg,kn,an.clone().sub(kn),kc);setBone(h.ft,an,fd,sole);}
 }
-const NB=700,bgeo=[0,1].map(()=>new THREE.BufferGeometry()),bpos=new Float32Array(NB*3),bage=new Float32Array(NB).fill(9),brise=new Float32Array(NB),bdrag=new Float32Array(NB),bbig=new Uint8Array(NB);
+const NB=700,bgeo=[0,1].map(()=>new THREE.BufferGeometry()),bpos=new Float32Array(NB*3),bage=new Float32Array(NB).fill(9),brise=new Float32Array(NB),bdrag=new Float32Array(NB),bvz=new Float32Array(NB),bbig=new Uint8Array(NB);
 const bposA=[new Float32Array(NB*3).fill(-50),new Float32Array(NB*3).fill(-50)];bgeo.forEach((g,k)=>g.setAttribute('position',new THREE.BufferAttribute(bposA[k],3)));
 const bubTex=bubSprite();
-const bub=new THREE.Group();[[.007,.75],[.015,.6]].forEach(([sz,op],k)=>{const p=new THREE.Points(bgeo[k],new THREE.PointsMaterial({color:0xf4fbff,size:sz,map:bubTex,transparent:true,opacity:op,depthWrite:false,alphaTest:.02}));p.frustumCulled=false;bub.add(p)});scene.add(bub);let bi=0,bacc=0;
-// out-breath (visual, not measured): air leaves the mouth and nose as a stream of small bubbles, the water carries it back along the
-// cheek and shoulder (the swimmer moves on through still water) and it rises; the explosive version ("blow") is a burst of larger
+const bub=new THREE.Group();[[.05,.85],[.08,.8]].forEach(([sz,op],k)=>{const p=new THREE.Points(bgeo[k],new THREE.PointsMaterial({color:0xf4fbff,size:sz,map:bubTex,transparent:true,opacity:op,depthWrite:false,alphaTest:.02}));p.frustumCulled=false;bub.add(p)});scene.add(bub);let bi=0,bacc=0;
+// out-breath (visual, not measured): air leaves the mouth and nose as a stream of small bubbles; it spreads sideways round the head
+// (to the side the face is turned to, or both sides when face down), stays with the face at first (carried by the water moving with
+// the swimmer) and streams back along the neck, shoulder and chest as a white cloud (as seen from below in clear race footage) (the swimmer moves on through still water) and it rises; the explosive version ("blow") is a burst of larger
 // bubbles just before the mouth clears. Nothing comes out while the mouth is out of the water.
 function updBubbles(o,d){const a=airAt(T),v=speed(),M=o.mouthW,N=o.noseW;
- if(M&&a.f>0&&d>0){const blow=a.ph==='blow';bacc+=d*a.f*(blow?110:45);
+ if(M&&a.f>0&&d>0){const blow=a.ph==='blow';bacc+=d*a.f*(blow?320:200);
   while(bacc>=1){bacc-=1;const nose=N&&!blow&&Math.random()<.3,src=nose?N:M;if(wet(src)>-.004)continue;
-   const i=bi++%NB;bage[i]=0;bbig[i]=(blow?Math.random()<.45:Math.random()<.15)?1:0;brise[i]=bbig[i]?.30+.08*Math.random():.18+.08*Math.random();bdrag[i]=.25+.35*Math.random();
+   const i=bi++%NB;bage[i]=0;bbig[i]=(blow?Math.random()<.45:Math.random()<.15)?1:0;brise[i]=bbig[i]?.30+.08*Math.random():.18+.08*Math.random();bdrag[i]=.05+.15*Math.random();{const sd=Math.abs(src.z)>.03?Math.sign(src.z):(Math.random()<.5?-1:1);bvz[i]=sd*(.10+.30*Math.random())}
    bpos[3*i]=src.x+(Math.random()-.5)*.012;bpos[3*i+1]=src.y+(Math.random()-.5)*.01;bpos[3*i+2]=src.z+(Math.random()-.5)*.012}}
  for(let i=0;i<NB;i++){const k=bbig[i],q=bposA[k],r=bposA[1-k];r[3*i+1]=-50;
   if(bage[i]>1.6){q[3*i+1]=-50;continue}bage[i]+=d;
-  bpos[3*i]-=v*d*(bdrag[i]+(1-bdrag[i])*Math.min(1,bage[i]*2.5));bpos[3*i+1]+=d*brise[i]*Math.min(1,.4+bage[i]*3);bpos[3*i+2]+=(Math.random()-.5)*.006*(d>0);
+  bpos[3*i]-=v*d*(bdrag[i]+(1-bdrag[i])*Math.min(1,bage[i]*1.4));bpos[3*i+1]+=d*brise[i]*Math.min(1,.15+bage[i]*1.5);bpos[3*i+2]+=d*bvz[i]*Math.max(0,1-bage[i]*1.2)+(Math.random()-.5)*.006*(d>0);
   if(bpos[3*i+1]>waveH(bpos[3*i],bpos[3*i+2])-.004)bage[i]=9;
   q[3*i]=bpos[3*i];q[3*i+1]=bage[i]>1.6?-50:bpos[3*i+1];q[3*i+2]=bpos[3*i+2]}
  bgeo.forEach(g=>g.attributes.position.needsUpdate=true);}
