@@ -56,7 +56,7 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Finish | push until elbow locks, thumb brushes thigh | — | — | Havriluk APF p.28 | opinion |
 | Recovery | sharp flexion then extension; no value given | — | — | McCabe PDF p.192 | measured, no value |
 | Recovery | elbow highest; flexion through first half, extend after hand passes head | — | — | Maglischo 1993 p.374; 2003 p.113 | opinion |
-| Hydrodynamic optimum | Arm with a 160° elbow had higher drag coefficients than 135° or 180° arms | steady-flow model | — | Gardano & Dabnichki, cited in van Houwelingen 2017 p.16 | modelled |
+| Hydrodynamic optimum | Arm with a 160° elbow had a higher drag coefficient (about 1.3) than 180° (1.2) or 135° (1.0) | steady flow | — | Gardano & Dabnichki 2006 pp.2770–2771 | measured on a model arm |
 | First force peak | Forearm ~45° to line of motion; forearm–shoulder [upper arm] angle ~160° (ambiguous wording) | — | — | Vorontsov PDF p.242 | cited/opinion |
 | Sprint vs distance elbow, older claims | Sprinters wider elbow (Wilke 120°, Cappaert 106.5° vs distance) | — | — | cited McCabe PDF p.42 | cited |
 
@@ -80,18 +80,49 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Middle of the pull | upper arm about 45° down, elbow bend unchanged | Taormina, ch.5, 7 | opinion |
 | Most freestylers | of 40 university swimmers only two finished the entry with the hand below the shoulder | Becker & Havriluk 2014, reported in APF | measured |
 
+**Elbow angle in the pull: the evidence side by side**
+
+| Source | What was tested | Result | Tag |
+|---|---|---|---|
+| Lauder & Dabnichki 2005, Table 3 | Mechanical arm in water, elbow fixed | Average shoulder torque: **110° 33.7 Nm; 135° 42.7; 160° 49.0; 180° 38.6** | measured, model arm |
+| Gardano & Dabnichki 2006 | The same arm in a wind tunnel | Highest drag coefficient at **160°** (about 1.3), straight about 1.2, 135° about 1.0 | measured, model arm |
+| Suito et al. 2017, Table 1 | 16 skilled men, all-out 25 m | Average elbow **133.5 ± 6.0°** during the pull; 6 novices 126 ± 13° | measured, swimmers |
+| McCabe 2008 (section 1) | 400 m pace | 152° at the catch, about 105° under the shoulder, smallest 95–100° | measured, swimmers |
+| Nakashima et al. 2012, Fig. 14 | Computer search for best efficiency | About 129° at the catch, 114° under the shoulder (read off the drawing, ±10°) | simulation |
+| Nakashima et al. 2012, Fig. 8 | Computer search for top speed | About 96° at the catch, 90° soon after, 103° under the shoulder (read off, ±10°) | simulation |
+| Bozkurt, METU thesis | Computer model of the arm alone | Straight arm about 1.5 times the force of 145° | simulation |
+| Maglischo 2003; Taormina | Coaching books | About 90° | opinion |
+| Swim Smooth | Coaching book | 100–120° | opinion |
+
+**How high the elbow sits: the first measured index (Suito 2017).** Seen from above, the plane of the bent arm is compared with the swimming direction. Small means a high elbow. Skilled swimmers averaged **17.7 ± 13.6°** and novices 51.7 ± 3.7°. Among the skilled, a higher elbow went with more speed (r = −0.68) and more inward shoulder rotation (r = −0.65). The amount of elbow bend was **not** linked to the index (r = −0.19).
+
 **Where is the arm most effective?**
 
 | Finding | Source | Tag |
 |---|---|---|
-| Arm drag, which pushes the swimmer forward, stays close to its maximum from **50° to 140°** of shoulder angle. An elbow at 160° gave more force than a straight arm. | Gardano & Dabnichki 2006, abstract only | measured on a model arm |
+| With the elbow at 160°, drag stays near its maximum from **50° to 140°** of shoulder angle. A straight arm peaks more narrowly, about 60–110°. | Gardano & Dabnichki 2006 | measured, model arm |
+| The hand adds much to the torque only after about 60–70° of shoulder rotation. The rest of the arm works earlier. | Lauder & Dabnichki 2005, p.1988 | measured, model arm |
 | Hand force is lowest from entry to 30° and highest from 135° to the exit. | Rouard, Schleihauf & Troup 1996, 9 men at 1.6 m/s | calculated from film |
-| A straight arm gave about 1.5 times the force of a 145° elbow. The best range was 110–150° of arm rotation. | Bozkurt, METU master's thesis | computer model of the arm alone |
-| The most *efficient* stroke in simulation had a high elbow at the catch and a curved hand path (1.3 s per cycle). The *fastest* had a straighter path (0.9 s). | Nakashima et al. 2012; Nakashima & Ono 2014 | computer model |
+| The most *efficient* simulated stroke had a high elbow at the catch and a curved path (1.3 s per cycle). The *fastest* had a straighter path (0.9 s). | Nakashima et al. 2012; Nakashima & Ono 2014 | simulation |
 | Hand force rose by 18 N once the hands sank below the shoulders and by 15 N once the elbow started to bend. | Becker & Havriluk 2010, 23 women, **butterfly** | measured |
-| Shoulder pinching took up about 25% of the stroke. It was less common in swimming conditions where the arm was raised less at entry (r = 0.78). | Yanai & Hay 2000, 11 men | measured |
+| Shoulder pinching took up about 25% of the stroke. It was less common where the arm was raised less at entry (r = 0.78). | Yanai & Hay 2000, 11 men | measured |
 
-**The simulated most efficient pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The model page shows it as "MOST EFFICIENT STROKE".
+**Straight or S-shaped?** The S-pull is no longer the usual advice. Reviews and flow studies favour a mostly straight-back pull with a slight natural curve and no extra sculling (van Houwelingen 2017; von Loebbecke & Mittal 2012). The Nakashima simulation is the exception: it chose an S at a slow cycle.
+
+**MOST EFFICIENT STROKE on the model page: how it was put together**
+
+| Part | Value | From |
+|---|---|---|
+| Whole arm after entry | nearly level | Nakashima 2012 |
+| Whole arm at the catch | about 41° down | Nakashima 2012; inside Munatones' 25–45° |
+| Average elbow in the pull | about 138° | Suito 2017 (133.5 ± 6.0°) |
+| Smallest elbow angle | 120° | Lauder 2005 (110° was the weakest) |
+| High-elbow index | about 15° | Suito 2017 (17.7 ± 13.6°) |
+| Hand path | near straight back, slight curve | van Houwelingen 2017; von Loebbecke & Mittal 2012 |
+
+This combination is ours. No one has tested it on swimmers.
+
+**The raw simulated efficient pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The model page shows it as "Simulated efficient stroke (S-curve)".
 
 | Part of the cycle | Whole arm below horizontal | Elbow | Hand | Average in swimmers (model) |
 |---|---|---|---|---|
@@ -107,9 +138,22 @@ The search could change only the arm under water, at three moments. The recovery
 **What this does and does not settle**
 - Between 0° and about 30° the arm mostly pushes water down, so little of its force drives the swimmer forward. The useful range starts at about 45–50°.
 - **No study we found measured the best entry angle** by comparing swimmers entering at, say, 10°, 20° and 40°. The 40° figure is Havriluk's recommendation.
-- Straight or bent: the sources disagree on force. More force is not the same as more efficiency, since a straight arm also asks more of the shoulder. For distance, the simulations favour the high elbow. Measured swimmers bend from about 152° at the catch to about 95–105° under the body (section 1).
+- **Straight or bent:** the two arm experiments agree that a slight bend (about 160°) beats both a straight arm and, in water, a deep bend. Swimmers bend more than that, about 134° on average. More torque is also more load on the shoulder, so the strongest angle is not automatically the most economical one.
+- **Limits.** The model arms had a fixed elbow, one rotation axis and no body. Suito tested sprint effort only. Nobody has tested elbow angle at distance pace.
 
-**References for this section.** Gardano P, Dabnichki P. On hydrodynamics of drag and lift of the human arm. *J Biomech* 2006;39:2767–2773. Nakashima M, Maeda S, Miwa T, Ichikawa H. Optimizing simulation of the arm stroke in crawl swimming considering muscle strength characteristics of athlete swimmers. *J Biomech Sci Eng* 2012;7(2):102–117. Nakashima M, Ono A. Maximum joint torque dependency of the crawl swimming with optimized arm stroke. *J Biomech Sci Eng* 2014;9(1). Rouard AH, Schleihauf RE, Troup JP. Hand forces and phases in freestyle stroke. *Biomechanics and Medicine in Swimming VII* 1996. Yanai T, Hay JG. Shoulder impingement in front-crawl swimming: II. *Med Sci Sports Exerc* 2000;32:30–40. Becker T, Havriluk R. *Biomechanics and Medicine in Swimming XI* 2010. Bozkurt B. Master's thesis, METU.
+**Hip-driven and shoulder-driven, measured from Gary Hall Sr's own clip** ("Picking the Right Technique", 2011; he swims every style himself)
+
+| | Hip-driven | Shoulder-driven |
+|---|---|---|
+| Stroke rate | about 35 cycles/min | about 43 cycles/min |
+| Share of visible time with the arm out in front | about 53% | about 43% |
+| Elbow as the arm passes 60–90° down | about 132° | about 147° |
+| Elbow at the end of the push | about 155° | about 139°, earlier release |
+| Recovery | elbow leads, bent about 90°, hand below it | more open arm, hand at or above the elbow |
+
+One swimmer, traced by software from a side view and partly in slow motion. Allow about 10° for the angles.
+
+**References for this section.** Lauder MA, Dabnichki P. Estimating propulsive forces: sink or swim? *J Biomech* 2005;38:1984–1990, doi:10.1016/j.jbiomech.2005.05.026. Suito H, Nunome H, Ikegami Y. A quantitative evaluation of the high elbow technique in front crawl. *J Sports Sci* 2017;35:1264–1269, doi:10.1080/02640414.2016.1221517. van Houwelingen J et al. *J Appl Biomech* 2017, doi:10.1123/jab.2016-0064. von Loebbecke A, Mittal R. *J Biomech Eng* 2012. Gardano P, Dabnichki P. On hydrodynamics of drag and lift of the human arm. *J Biomech* 2006;39:2767–2773. Nakashima M, Maeda S, Miwa T, Ichikawa H. Optimizing simulation of the arm stroke in crawl swimming considering muscle strength characteristics of athlete swimmers. *J Biomech Sci Eng* 2012;7(2):102–117. Nakashima M, Ono A. Maximum joint torque dependency of the crawl swimming with optimized arm stroke. *J Biomech Sci Eng* 2014;9(1). Rouard AH, Schleihauf RE, Troup JP. Hand forces and phases in freestyle stroke. *Biomechanics and Medicine in Swimming VII* 1996. Yanai T, Hay JG. Shoulder impingement in front-crawl swimming: II. *Med Sci Sports Exerc* 2000;32:30–40. Becker T, Havriluk R. *Biomechanics and Medicine in Swimming XI* 2010. Bozkurt B. Master's thesis, METU.
 
 ## 2. Upper arm, shoulder, "high elbow" / early vertical forearm
 

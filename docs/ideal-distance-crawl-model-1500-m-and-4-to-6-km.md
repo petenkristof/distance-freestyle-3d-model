@@ -108,6 +108,14 @@ From McCabe 2008 (elbow, 400 m pace, distance group), Seifert 2004 (phase timing
 
 Hand speed about 1.8 m/s in the glide, 2.1 in the pull and 2.6 in the push (Koga). Estimated propulsion at distance pace: pull (insweep) about 20 N, push (upsweep) about 18 N, the same at every pace; downsweep about 6 N, glide about 2 N (Samson). Not measured anywhere: when the forearm reaches vertical, shoulder angles, and the recovery path.
 
+### How much elbow bend, and how high?
+
+- **Bend.** Sixteen skilled swimmers averaged 134° during the pull at full effort ([Suito et al. 2017](https://doi.org/10.1080/02640414.2016.1221517)). On a mechanical arm the average torque was 110° 33.7 Nm, 135° 42.7, 160° 49.0 and straight 38.6 ([Lauder & Dabnichki 2005](https://doi.org/10.1016/j.jbiomech.2005.05.026)). So do not chase a tight 90° bend.
+- **Height.** What went with speed was how high the elbow sat, not how far it bent (r = −0.68). Aim for the elbow out to the side and above the hand from the start of the pull.
+- **Grip.** At a 160° elbow, whole-arm drag is near its maximum from about 50° to 140° of shoulder angle ([Gardano & Dabnichki 2006](https://doi.org/10.1016/j.jbiomech.2005.10.005)). Before that, extend and do not press.
+- **Path.** Mostly straight back with a slight natural curve. The S-pull is not current advice.
+- None of this was tested at distance pace.
+
 ### Under the body or next to it?
 
 **Both, depending on the frame of reference.** Seen from the pool bottom, the hand comes in under the body: at mid-pull the fingertips reach about the centre line (0–2 cm from it, derived from McCabe 2008, 15 swimmers at 400 m pace) but on average do not clearly cross it. Relative to the rolled trunk, the hand stays roughly in line with the shoulder: with the trunk rolled 20–35°, a hand under the pool centre line is still 15–26 cm out from the trunk's centre line (geometry). That is why a straight-back pull feels straight while it looks like an S from below.
