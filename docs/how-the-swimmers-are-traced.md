@@ -49,12 +49,14 @@ The clips were run through the tracker twice, once as they are and once mirrored
 | Gregorio Paltrinieri | 1500 m, Rio 2016 | 24 |
 | Oussama Mellouli | 1500 m, Rome 2009 | 19 |
 | Laure Manaudou | 400 and 800 m, Athens 2004 | 14 |
-| Zhang Lin | 800 m, Rome 2009 | 8 |
 | Ian Thorpe | 400 m, Athens 2004 | 6 |
-| Tom Dolan | medley, freestyle leg, Sydney 2000 | 5 |
+| Tom Dolan | medley, freestyle leg, Sydney 2000 | 4, blurred film |
+| Zhang Lin | 800 m, Rome 2009 | 3, weak |
 | Ariarne Titmus | 800 m, Birmingham 2022 | 3, weak |
 | Mel Benson, Shelley Taylor-Smith, Dan Smith, Rada Owen, Nathan Adrian | technique films | 43, 27, 18, 10, 7 |
 | Natalie Coughlin | technique film | 3, weak |
+
+**Checked by eye.** For these swimmers the traced arm was drawn over the real frames and looked at: 133 strokes, four moments in each, up to eight strokes per race. Nearly all lie on the arm. Five strokes were thrown out: four of Zhang Lin (a caption hides the hand, or the elbow is marked too high) and one of Dolan (the wrist is marked in the middle of the forearm). The arms of both were worked out again without them.
 
 Sjöström, Walsh and Huske (Paris 2024) keep an older trace from few pulls that has not been checked in this way.
 

@@ -33,7 +33,7 @@ Written in our own words from the sources listed in each. Short quoted phrases a
 - **Tools:** YOLOX-m finds the swimmer and RTMPose-x marks the joints, both as released, run with rtmlib and ONNX Runtime on a laptop's built-in graphics. Our own scripts turn the joints into arm paths.
 - **Accuracy so far:** 88 % of joints within 5 % of the swimmer's length, on 136 hand-marked joints from 14 real clips. The elbow is weakest at 78 %.
 - **Tuning issues:** training on computer-made swimmers (SwimXYZ) made it worse on real footage (68 %); turning each frame head-up helped (82 to 88 %); left and right limbs still get swapped, so kicks are counted by hand.
-- **State:** the arms of 15 swimmers are traced from at least three clean pulls each; two of them (Titmus, Coughlin) are weak. The other swimmer styles borrow a reference arm, and each says why.
+- **State:** the arms of 15 swimmers are traced from at least three clean pulls each; three of them (Titmus, Coughlin, Zhang Lin) are weak, with three pulls. The other swimmer styles borrow a reference arm, and each says why.
 
 Details: [How the swimmers are traced](docs/how-the-swimmers-are-traced.md).
 
