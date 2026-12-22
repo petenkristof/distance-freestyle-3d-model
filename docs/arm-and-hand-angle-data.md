@@ -3,7 +3,7 @@
 *Written in our own words from the sources listed. Short quoted phrases are credited to their author in the same row. No book pages, figures or photographs are reproduced. Read the originals for the full argument.*
 
 
-Private study notes. Tags: **[measured]** = measured in swimmers; **[modelled]** = CFD, inverse dynamics or simulation; **[opinion]** = coach or author recommendation; **[cited]** = reported second-hand. "PDF p." is the page of the local PDF/text; "p." alone is the printed page.
+Tags: **[measured]** = measured in swimmers; **[modelled]** = CFD, inverse dynamics or simulation; **[opinion]** = coach or author recommendation; **[cited]** = reported second-hand. "PDF p." is the page of the local PDF/text; "p." alone is the printed page.
 
 **Pace notes.** "Distance pace" in the measured studies means:
 
@@ -61,6 +61,42 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Sprint vs distance elbow, older claims | Sprinters wider elbow (Wilke 120°, Cappaert 106.5° vs distance) | — | — | cited McCabe PDF p.42 | cited |
 
 **CONFLICT: the 90° coaching rule.** Maglischo 2003 and Havriluk teach ~90° at the catch and through the insweep. In McCabe's swimmers the *mean* elbow angle never reached 90° under water. It was 152° at the catch, 105° under the shoulder and ~95° at its smallest (McCabe PDF p.192: never came close to 90°). Schleihauf's Olympians: 93° at maximum flexion only. Maglischo 1993 (140° at the catch, then flexing a further 40–60°) matches the measurements better than his 2003 book does. **Pace effect:** only the end-of-push angle and the push range change (about 7° less extension at distance pace); catch and pull angles do not change.
+
+## 1b. Angle of the whole arm (shoulder to fingertips, below horizontal)
+
+0° = arm straight ahead, level with the surface; 90° = hand straight under the shoulder. Added December 2026.
+
+| Moment | Value | Source | Tag |
+|---|---|---|---|
+| End of entry | **40° down from the line of the body**, arm straight, hand below elbow and elbow below shoulder | Havriluk, APF pp.79, 112; Swimming Without Pain p.71 | opinion |
+| End of entry, drawn | about 20° (read off his figure) | Havriluk, APF Fig 4-3 | our reading |
+| Entry and reach | hand enters fingertips first at a slight downward angle; elbow above wrist | Newsome & Young, Swim Smooth ch.12 | opinion |
+| Reach | forward just under the surface until the other arm has finished | Maglischo 1993, reprint text PDF pp.24, 57 | opinion |
+| Reach | steep and deep, the hand well below the head | Laughlin, Triathlon Swimming Made Easy | opinion |
+| Reach | extended arm kept at a slight downward angle | Hines, Fitness Swimming | opinion |
+| Reach | fingertips 20–30 cm deep with the arm straight | Montgomery & Chambers, Mastering Swimming | opinion |
+| Catch, ready to pull | hand about **25–45° below the surface** | Munatones, in Riewald & Rodeo, ch.24 | opinion |
+| Catch | elbow about 90°, upper arm close to the surface, hand 1–2 feet deeper than in the reach | Taormina, Swim Speed Secrets ch.5, 7 | opinion |
+| Middle of the pull | upper arm about 45° down, elbow bend unchanged | Taormina, ch.5, 7 | opinion |
+| Most freestylers | of 40 university swimmers only two finished the entry with the hand below the shoulder | Becker & Havriluk 2014, reported in APF | measured |
+
+**Where is the arm most effective?**
+
+| Finding | Source | Tag |
+|---|---|---|
+| Arm drag, which pushes the swimmer forward, stays close to its maximum from **50° to 140°** of shoulder angle. An elbow at 160° gave more force than a straight arm. | Gardano & Dabnichki 2006, abstract only | measured on a model arm |
+| Hand force is lowest from entry to 30° and highest from 135° to the exit. | Rouard, Schleihauf & Troup 1996, 9 men at 1.6 m/s | calculated from film |
+| A straight arm gave about 1.5 times the force of a 145° elbow. The best range was 110–150° of arm rotation. | Bozkurt, METU master's thesis | computer model of the arm alone |
+| The most *efficient* stroke in simulation had a high elbow at the catch and a curved hand path (1.3 s per cycle). The *fastest* had a straighter path (0.9 s). | Nakashima et al. 2012; Nakashima & Ono 2014 | computer model |
+| Hand force rose by 18 N once the hands sank below the shoulders and by 15 N once the elbow started to bend. | Becker & Havriluk 2010, 23 women, **butterfly** | measured |
+| Shoulder pinching took up about 25% of the stroke. It was less common in swimming conditions where the arm was raised less at entry (r = 0.78). | Yanai & Hay 2000, 11 men | measured |
+
+**What this does and does not settle**
+- Between 0° and about 30° the arm mostly pushes water down, so little of its force drives the swimmer forward. The useful range starts at about 45–50°.
+- **No study we found measured the best entry angle** by comparing swimmers entering at, say, 10°, 20° and 40°. The 40° figure is Havriluk's recommendation.
+- Straight or bent: the sources disagree on force. More force is not the same as more efficiency, since a straight arm also asks more of the shoulder. For distance, the simulations favour the high elbow. Measured swimmers bend from about 152° at the catch to about 95–105° under the body (section 1).
+
+**References for this section.** Gardano P, Dabnichki P. On hydrodynamics of drag and lift of the human arm. *J Biomech* 2006;39:2767–2773. Nakashima M, Maeda S, Miwa T, Ichikawa H. Optimizing simulation of the arm stroke in crawl swimming considering muscle strength characteristics of athlete swimmers. *J Biomech Sci Eng* 2012;7(2):102–117. Nakashima M, Ono A. Maximum joint torque dependency of the crawl swimming with optimized arm stroke. *J Biomech Sci Eng* 2014;9(1). Rouard AH, Schleihauf RE, Troup JP. Hand forces and phases in freestyle stroke. *Biomechanics and Medicine in Swimming VII* 1996. Yanai T, Hay JG. Shoulder impingement in front-crawl swimming: II. *Med Sci Sports Exerc* 2000;32:30–40. Becker T, Havriluk R. *Biomechanics and Medicine in Swimming XI* 2010. Bozkurt B. Master's thesis, METU.
 
 ## 2. Upper arm, shoulder, "high elbow" / early vertical forearm
 
