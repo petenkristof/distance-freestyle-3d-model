@@ -107,22 +107,9 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Hand force rose by 18 N once the hands sank below the shoulders and by 15 N once the elbow started to bend. | Becker & Havriluk 2010, 23 women, **butterfly** | measured |
 | Shoulder pinching took up about 25% of the stroke. It was less common where the arm was raised less at entry (r = 0.78). | Yanai & Hay 2000, 11 men | measured |
 
-**Straight or S-shaped?** The S-pull is no longer the usual advice. Reviews and flow studies favour a mostly straight-back pull with a slight natural curve and no extra sculling (van Houwelingen 2017; von Loebbecke & Mittal 2012). The Nakashima simulation is the exception: it chose an S at a slow cycle.
+**Straight or S-shaped?** The S-pull is no longer the usual advice. Reviews and flow studies favour a mostly straight-back pull with a slight natural curve and no extra sculling (van Houwelingen 2017; von Loebbecke & Mittal 2012). The Nakashima simulation is the exception: it chose an S at a slower stroke rate, and it is the only search for the most *efficient* stroke that we found.
 
-**MOST EFFICIENT STROKE on the model page: how it was put together**
-
-| Part | Value | From |
-|---|---|---|
-| Whole arm after entry | nearly level | Nakashima 2012 |
-| Whole arm at the catch | about 41° down | Nakashima 2012; inside Munatones' 25–45° |
-| Average elbow in the pull | about 138° | Suito 2017 (133.5 ± 6.0°) |
-| Smallest elbow angle | 120° | Lauder 2005 (110° was the weakest) |
-| High-elbow index | about 15° | Suito 2017 (17.7 ± 13.6°) |
-| Hand path | near straight back, slight curve | van Houwelingen 2017; von Loebbecke & Mittal 2012 |
-
-This combination is ours. No one has tested it on swimmers.
-
-**The raw simulated efficient pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The model page shows it as "Simulated efficient stroke (S-curve)".
+**MOST EFFICIENT STROKE on the model page: the simulated S-shaped pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The paper found it at 1.3 s per stroke and about 1.7 m/s. The model page plays the same arm path at distance pace.
 
 | Part of the cycle | Whole arm below horizontal | Elbow | Hand | Average in swimmers (model) |
 |---|---|---|---|---|
