@@ -66,7 +66,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub">Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 22 Dec 2026, 07:29.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -487,7 +487,7 @@ function pose(T){
   const dat=dataAt(K.keys,ta),L2=FA+HAND,dd=Math.sqrt(UA*UA+L2*L2-2*UA*L2*Math.cos(dat.el*D));
   const kt=nm=>(K.keys.find(k=>k.name===nm)||K.keys.find(k=>k.name==='stretch')).t,sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
   const tEx=kt('exit'),tEr=kt('early recovery'),tLr=kt('late recovery');
-  const airOf=tq=>tq<tEx?0:tq<tEr?sm((tq-tEx)/(tEr-tEx)):tq<tLr?1:1-sm((tq-tLr)/(1-tLr)),air=airOf(ta);
+  const airOf=tq=>tq<tEx?0:tq<tEr?sm((tq-tEx)/(tEr-tEx)):tq<tLr-.035?1:1-sm((tq-tLr+.035)/(.995-tLr+.035)),air=airOf(ta);
   const armAt=tq=>{const W0q=m(interp(K.keys,tq,'p')),pq=m(nlerp(K.keys,tq,'pole')),el=interp(K.keys,tq,'ev').x,aq=airOf(tq);
    const W1=sh.clone().add(W0q.clone().sub(sh).setLength(Math.sqrt(UA*UA+L2*L2-2*UA*L2*Math.cos(el*D)))); // underwater: measured direction + reach from the measured elbow angle
    let pk=pq;if(!HV&&aq<1&&!(PULLS[st.pull]||0).own){const ad=W1.clone().sub(sh).normalize(),h=elbowPole(ad,sg);if(h.w>0){const p0=pq.clone().sub(ad.clone().multiplyScalar(pq.dot(ad))).normalize();pk=p0.lerp(h.q,h.w).normalize()}}
@@ -503,11 +503,12 @@ function pose(T){
   if(air>0){const a=V(0,0,0),b=V(0,0,0);let ws=0;for(let k=-4;k<=4;k++){const w=Math.exp(-k*k/8),q=armAt(wrap(ta+k*.012));a.add(q.E.multiplyScalar(w));b.add(q.tip.multiplyScalar(w));ws+=w}
    E.lerp(a.multiplyScalar(1/ws),air);tip.lerp(b.multiplyScalar(1/ws),air);E=sh.clone().add(E.clone().sub(sh).setLength(UA));
    const c=V(0,0,0);for(let k=-6;k<=6;k++)c.add(m(nlerp(K.keys,wrap(ta+k*.012),'n')).multiplyScalar(Math.exp(-k*k/18)));n.lerp(c.normalize(),air).normalize();} // palm turns gradually from facing the thigh to facing down
-  if(air<1){const ST=(PULLS[st.pull]||{}).rows?.009:.015;const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0);let ws=0;for(let k=-4;k<=4;k++){const tq=wrap(ta+k*ST),w=Math.exp(-k*k/7),q=armAt(tq);a.add(q.E.multiplyScalar(w));b.add(q.tip.multiplyScalar(w));ws+=w}
+  if(air<1){const ST=(PULLS[st.pull]||{}).rows||ta>tEx?.007:.007+.008*sm((ta-.04)/.12);const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0);let ws=0;for(let k=-4;k<=4;k++){const tq=wrap(ta+k*ST),w=Math.exp(-k*k/7),q=armAt(tq);a.add(q.E.multiplyScalar(w));b.add(q.tip.multiplyScalar(w));ws+=w}
    for(let k=-6;k<=6;k++)c.add(m(nlerp(K.keys,wrap(ta+k*ST),'n')).multiplyScalar(Math.exp(-k*k/14)));
-   const uw=sm(ta/.05)*sm((tEx-ta)/.05)*(1-air);E.lerp(a.multiplyScalar(1/ws),uw);tip.lerp(b.multiplyScalar(1/ws),uw);n.lerp(c.normalize(),uw).normalize();E=sh.clone().add(E.clone().sub(sh).setLength(UA));}
+   const uw=(ta>tEr?1:sm((tEx-ta)/.05))*(1-air);E.lerp(a.multiplyScalar(1/ws),uw);tip.lerp(b.multiplyScalar(1/ws),uw);n.lerp(c.normalize(),uw).normalize();E=sh.clone().add(E.clone().sub(sh).setLength(UA));}
   {const f=tip.clone().sub(E);tip.copy(E).add(f.setLength(L2));}
   const fd=tip.clone().sub(E).normalize(),W=E.clone().add(fd.clone().multiplyScalar(FA));
+  {const hg=((st.sty||STY0).high||0)*air;if(hg>0){const q=sm((E.x+.05)/.30),rf=V(0,-q,-sg*(1-q)).normalize();const w=air*sm((((st.sty||STY0).high||0)-.45)/.2);n.lerp(rf,w).normalize();const nn=n.clone().sub(fd.clone().multiplyScalar(n.dot(fd))).normalize();n.lerp(nn,w).normalize();}}
   // straight wrist from the end of the recovery through entry and glide (Hall Sr: wrist bent down +12 %, bent back +13 % drag with the arm out front), easing to the keyframe palm by the catch
   {const tG=kt('glide'),tC=kt('catch'),ws=ta<=tG?1:ta<tC?1-sm((ta-tG)/(tC-tG)):ta>tLr?sm((ta-tLr)/(1-tLr)):0;
    if(ws>0){const nn=n.clone().sub(fd.clone().multiplyScalar(n.dot(fd))).normalize();n.lerp(nn,ws).normalize();}}
