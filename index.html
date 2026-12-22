@@ -12,6 +12,7 @@
 h1{font-size:26px;margin:4px 0 2px}.sub{color:var(--mute);margin:0 0 8px;font-size:14px}
 .stage{position:relative;border-radius:12px;overflow:hidden;background:#0b4f78;height:min(62vh,620px);min-height:320px}
 #c{display:block;width:100%;height:100%;touch-action:none}
+.kbox{margin:8px 0;padding:8px 12px;border-radius:10px;background:#0d2431}.kbox b{font-size:17px}#know{color:#ffd21f;font-weight:600;margin-left:10px}#kstrip{display:block;width:100%;height:auto;margin:6px 0}#kwho{color:#c4d6df;font-size:14px}
 .hudL{position:absolute;left:12px;top:8px;color:#fff;font-size:15px;text-shadow:0 1px 3px #000a;pointer-events:none;line-height:1.35}
 .hudL b{font-size:20px;color:var(--acc)}
 #ang{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -54,7 +55,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
   <div class="row"><span class="t">Distance per cycle (m)</span><input type="range" id="sl" min="1.6" max="3.2" step="0.01"><span class="val" id="slv"></span></div>
   <div class="row"><span class="t">Arm timing: catch-up gap (−) or overlap (+), % of the cycle</span><input type="range" id="idc" min="-20" max="8" step="1"><span class="val" id="idcv"></span></div>
   <div class="row"><span class="t">Pull path</span><span id="pulls" class="row"></span></div></div></details>
- <details class="menu"><summary>Kick <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">Kick</span><span id="kicks" class="row"></span></div></div></details>
+ <details class="menu"><summary>Kick <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">Kick patterns, as the authors describe them. Choosing one moves the camera to the legs; the strip under the picture shows the beats.</span><span id="kicks" class="row"></span></div><div class="row"><span class="t">Counted in swimmers' race clips</span><span id="kicks2" class="row"></span></div></div></details>
  <details class="menu"><summary>Head and breathing <span class="cur"></span></summary><div class="pan wide"><div class="row"><span class="t">Head</span><span id="heads" class="row"></span></div>
   <div class="row"><span class="t">Breathing</span><span id="breaths" class="row"></span><label style="font-size:14px"><input type="checkbox" id="asym" checked> extra catch-up on the breathing side (about 4 % of the cycle, Seifert 2005)</label></div>
   <div class="row"><span class="t">Mouth at the breath</span><span id="mouths" class="row"></span></div>
@@ -65,7 +66,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub">Swimmer 1.72 m. Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub">Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -73,6 +74,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
  <div class="hudB"><small id="angnote"></small><div><button data-dt="-0.5">◀ 0.5 s</button><button data-dt="-0.25">◀ 0.25 s</button><button data-dt="-0.02">◀ 20 ms</button><button id="play2">Pause</button><button data-dt="0.02">20 ms ▶</button><button data-dt="0.25">0.25 s ▶</button><button data-dt="0.5">0.5 s ▶</button><small id="tclock"></small></div><div><button id="jlb">Joint lines: on</button><button id="angb">Angles: on</button><button id="axb">Roll axis: on</button></div></div>
 </div>
 <div class="read" id="read"></div>
+<div class="kbox"><b id="kname"></b> <span id="know"></span><canvas id="kstrip" width="1400" height="150"></canvas><div id="kwho"></div></div>
 <canvas id="chart" width="1400" height="150"></canvas>
 <div class="about" id="about"></div>
 <div class="notes">
@@ -88,7 +90,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 <p><b>3:2 breathing: 3 arm strokes, 2 breaths (Gary Hall Sr, Slowtwitch forum post, 2010; he writes it 2:3, breaths to strokes).</b> Two breaths every three arm strokes: right, left, none, left, right, none. About 1.33 breaths per cycle, alternating sides, so the arm timing stays symmetric. Hall's reasons: more oxygen and less fatigue; he used it for open-water and triathlon swims and was not sure elite distance swimmers do. No study has tested it.</p>
 <p><b>Kick.</b> 2-beat: the opposite leg kicks down as each hand enters. 4-beat 3+1 (uneven, as swum; or even, as in the books) as an alternative style at distance pace; 6-beat for sinking legs, the start and the finish.</p>
 <p><b>Breathing in and out.</b> The face turns out as the breathing-side hand finishes its push and is back in just before that hand enters (Fantozzi 2022, video timing). The air pattern follows the measured expert pattern at 800 m pace: in for about 20 % of the cycle while the mouth is out, a short hold of about 9 % as the arm recovers, then a long out-breath (about 71 %) through the entry, catch, pull and push, firmer at the end (Cardelli, Lerda &amp; Chollet 2000; Lerda &amp; Cardelli 2003; Keskinen &amp; Komi: forcible out-breath with the push). There is no hold on empty lungs. "Trickle, no hold" is the Swim Smooth version; "Hold, then blow" is the explosive version Gary Hall Sr says most swimmers use. Full lungs float higher and cut frontal area (Washino 2025).</p>
-<p><b>Body.</b> The default figure is an SMPL-Body (Max Planck Institute for Intelligent Systems), given a distance swimmer's build after Ian Thorpe's later years: broad shoulders, narrow waist (shoulders about 2.6 × waist), long arms, scaled to 1.72 m. Every bone is turned and moved onto the joints the model computes, so the stroke, hand path and timing are the research model's. "Skeleton" shows the real bones (BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International; re-posed with the arms out, simplified, the long arm and leg bones stretched along their length to the model's segment lengths, each bone fixed to its joint), so the shoulder, elbow, wrist, hip, knee and ankle can be watched directly. "Realistic body (Anny)" (NAVER LABS 2025, built on the public-domain MakeHuman mesh), "Mannequin" and "Simple shapes" are the other bodies. SMPL-Body was used for character animation courtesy of the Max Planck Institute for Intelligent Systems; licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; changed here: distance-swimmer build, fingers closed, finger-spread shape added.</p>
+<p><b>Body.</b> The default figure is an SMPL-Body (Max Planck Institute for Intelligent Systems), given a distance swimmer's build after Ian Thorpe's later years: broad shoulders, narrow waist (shoulders about 2.6 × waist), long arms, scaled to the model height. Every bone is turned and moved onto the joints the model computes, so the stroke, hand path and timing are the research model's. "Skeleton" shows the real bones (BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International; re-posed with the arms out, simplified, the long arm and leg bones stretched along their length to the model's segment lengths, each bone fixed to its joint), so the shoulder, elbow, wrist, hip, knee and ankle can be watched directly. "Realistic body (Anny)" (NAVER LABS 2025, built on the public-domain MakeHuman mesh), "Mannequin" and "Simple shapes" are the other bodies. SMPL-Body was used for character animation courtesy of the Max Planck Institute for Intelligent Systems; licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; changed here: distance-swimmer build, fingers closed, finger-spread shape added.</p>
 <p><b>Hands and wrist.</b> Fingers together and the wrist straight at entry and through the glide; fingers open slightly (a few mm) from the catch through the push, then close again for the release and recovery (Gary Hall Sr: with the arm out front at 2.3 m/s, a wrist bent down added 12 % drag, bent back 13 %, fingers spread 2 %; Barbosa: fingers grouped at entry, about 0.3 cm apart in the pull; Counsilman: together and slightly apart about equal, wide spread tires the flexors). Hand at entry about 9° below horizontal, 7° in the stretch (Samson: about 9° at distance pace). The thumb stays slightly out (no thumb joint in this body).</p>
 <p><b>Legs.</b> Kick depth set to McCabe (2008): centre of the foot (midpoint of ankle and big toe) travels about 0.35 m in the 2-beat, against 0.36 m measured for distance swimmers at 400 m pace; the 6-beat about 0.38 m (0.36–0.41 measured). Pointed foot 66–79° plantar-flexed, between measured dolphin-kick values (57° typical, 86° world class); no direct flutter-kick ankle angle has been published that we found.</p>
 <p><b>Pull paths.</b> Besides the measured ideal path, five author paths change only the underwater pull (downsweep to release): Counsilman's 1968 S-pull (crosses the centre line), Maglischo's diagonal sweeps, the straight-back pull (Gary Hall Sr, Swim Smooth), Havriluk's path under the head, and Taormina's wide catch. These are my renderings of what each author describes, not measurements.</p>
@@ -141,11 +143,35 @@ const PRESETS=[
  {id:'reb',name:'Rebuild · 1:38',sr:29,sl:2.1,idc:-12,kick:'2',br:'b3',
   about:'<b>Rebuilding fitness.</b> Same shape as the ideal model at a lower rate (29/min) with more catch-up (IdC −12 %) and breathing every 3.'}];
 const KICKS=[
- {id:'2',name:'2-beat',w:.30,ev:[['L',.03,1],['R',.53,1]],cx:[]},
- {id:'2x',name:'2-beat crossover',w:.30,ev:[['L',.03,1],['R',.53,1]],cx:[['R',.15],['L',.65]]},
- {id:'4',name:'4-beat 3+1 (single, pause, quick triple, hang on the breath)',w:.17,ev:[['L',.03,1,.17],['R',.35,.6,.09],['L',.47,.6,.09],['R',.59,.6,.09]],cx:[]},
- {id:'4u',name:'4-beat 3+1, between the books and Finke',w:.17,ev:[['L',.03,1,.17],['R',.26,.7,.11],['L',.40,.7,.11],['R',.54,.75,.11]],cx:[]},
- {id:'4m',name:'4-beat 3+1, textbook (even)',w:.17,ev:[['L',.03,1],['R',.18,.5],['L',.34,.5],['R',.53,.85]],cx:[['L',.75]]},
+ // ev: [leg, start of the downbeat, size, length]; cx: [leg that crosses, start]; 0 = right hand entry. am, kb, k0: foot travel, knee bend and resting knee bend (default 1, 1, 14 deg)
+ {id:'2',name:'2-beat (straight)',w:.30,ev:[['L',.03,1],['R',.53,1]],cx:[],
+  who:'One downbeat per arm stroke, legs hang apart in between (Counsilman 1968 p.33; Maglischo 1993 pp.382-383). It lands with the entry of the opposite hand, just as the arm on the same side finishes its push.'},
+ {id:'2x',name:'2-beat crossover',w:.30,ev:[['L',.03,1],['R',.53,1]],cx:[['R',.15],['L',.65]],
+  who:'Two big downbeats plus two small crossing beats, so really four (Maglischo 1993 p.384, 2003 pp.122-123). While one arm sweeps down, the leg on that side crosses over the top of the other. Counsilman (1968 pp.30-31) ties it to a wide, flat recovery.'},
+ {id:'4s',name:'4-beat (straight)',w:.17,ev:[['R',.53,1],['L',.68,.5],['R',.84,.5],['L',.03,.85]],cx:[],
+  who:'Six-beat timing on one arm stroke and two-beat on the other, so the legs pause during one downsweep (Maglischo 1993 p.385, 2003 pp.123-124). The pause is usually on the breathing side, as here.'},
+ {id:'4m',name:'4-beat crossover',w:.17,ev:[['L',.03,1],['R',.18,.5],['L',.34,.5],['R',.53,.85]],cx:[['L',.75]],
+  who:'As the straight 4-beat, but the legs cross instead of pausing (Maglischo 1993 pp.386-387, 2003 p.125). The crossing is mostly on the non-breathing side, against a wide recovery there.'},
+ {id:'4p',name:'4-beat, pause on the breath',w:.17,ev:[['L',.04,1],['R',.17,.55],['L',.33,.55],['R',.53,1]],cx:[],
+  who:'Janet Evans: a 6-beat that stops for a moment at each breath, which leaves about four beats.'},
+ {id:'k_4e',name:'4-beat, two per arm stroke',w:.17,ev:[['L',.04,1],['R',.27,.65],['L',.54,1],['R',.77,.65]],cx:[],
+  who:'Two beats on each arm stroke, as Rushall counts it for Sadovyi, Pellegrini and Ledecky. Even spacing is my rendering.'},
+ {id:'6',name:'6-beat, big and small beats',w:.17,ev:[['L',.04,1],['R',.17,.55],['L',.33,.55],['R',.53,1],['L',.67,.55],['R',.83,.55]],cx:[],
+  who:'One downbeat for each arm sweep: same-side leg on the downsweep, opposite leg on the insweep, same-side leg on the upsweep. Long sweeps get the big kicks (Maglischo 1993 pp.381-382).'},
+ {id:'6e',name:'6-beat, light and even',w:.17,am:.6,kb:.55,k0:7,ev:[['L',.04,.8],['R',.203,.8],['L',.37,.8],['R',.537,.8],['L',.703,.8],['R',.87,.8]],cx:[],
+  who:'A small, continuous flutter with straight-ish legs. Swim Smooth recommends it to most swimmers; Havriluk asks for the same small travel all through the cycle, only a slight knee bend and the feet behind the body. Beat size is my rendering.'},
+ {id:'6d',name:'6-beat, drag on every third',w:.17,ev:[['L',.04,1],['R',.17,.6],['L',.33,.12],['R',.53,1],['L',.67,.6],['R',.83,.12]],cx:[],
+  who:'Counsilman (1968 p.33): some 6-beat kickers let every third kick drag, using the foot as a rudder. Which beat drags is my choice.'},
+ {id:'6s',name:'Surge kick (Hall)',w:.17,ev:[['L',.04,1.15,.2],['R',.20,.25],['L',.37,.25],['R',.54,1.15,.2],['L',.70,.25],['R',.87,.25]],cx:[],
+  who:'Gary Hall Sr: one strong downbeat right after the opposite hand enters, the others soft. He counts it as a kind of 6-beat (Sun Yang in the middle of a 1500 m).'},
+ {id:'sc',name:'Scissors 2-beat (Hall)',w:.32,am:1.2,kb:1.12,k0:15,ev:[['L',.03,1],['R',.53,1]],cx:[],
+  who:'Gary Hall Sr: a 2-beat with the legs wider apart and more knee bend. He does not recommend it.'},
+ {id:'8',name:'8-beat',w:.135,am:.7,kb:.7,ev:[['L',.04,.8],['R',.165,.8],['L',.29,.8],['R',.415,.8],['L',.54,.8],['R',.665,.8],['L',.79,.8],['R',.915,.8]],cx:[],
+  who:'Named by Brett Hawke for some sprinters; Maglischo (1993 p.381) says it fell out of use. Nobody describes its timing, so the even spacing is mine.'},
+ {id:'4',name:'3+1, as Finke raced',w:.17,ev:[['L',.03,1,.17],['R',.35,.6,.09],['L',.47,.6,.09],['R',.59,.6,.09]],cx:[],
+  who:'Counted from race footage: one single kick, a pause, a quick triple, then the legs hang on the breath.'},
+ {id:'4u',name:'3+1, between the books and Finke',w:.17,ev:[['L',.03,1,.17],['R',.26,.7,.11],['L',.40,.7,.11],['R',.54,.75,.11]],cx:[],
+  who:'Halfway between the even textbook spacing and the timing counted for Finke.'},
  {id:'k_lieb',name:'Liebmann (clip): 4 even beats, then a long hang',w:.11,ev:[['L',.04,1],['R',.22,.7],['L',.37,.7],['R',.56,.8]],cx:[]},
  {id:'k_hack',name:'Hackett (clip): 1, pause, 3',w:.11,ev:[['L',.05,1],['R',.45,.6],['L',.62,.6],['R',.80,.7]],cx:[['L',.45]]},
  {id:'k_sun',name:'Sun Yang (clip): uneven 4, long hold on the breath',w:.12,ev:[['R',.11,.8],['L',.29,.8],['R',.46,.7],['L',.60,.7]],cx:[]},
@@ -153,13 +179,12 @@ const KICKS=[
  {id:'k_pal',name:'Paltrinieri (clip): uneven 2-beat crossover',w:.24,ev:[['R',.02,1],['L',.33,.5]],cx:[['L',.36]]},
  {id:'k_lman',name:'Manaudou (clip): uneven 2-beat, big kick held open, small kick',w:.26,ev:[['R',.60,1],['L',.18,.45]],cx:[]},
  {id:'k_lled',name:'Ledecky (clip): uneven 2-beat, then legs together in the glide',w:.24,ev:[['R',.55,1],['L',.96,.5]],cx:[]},
- {id:'k_ladl',name:'Adlington (clip): 2-beat, legs hang together on the breath',w:.26,ev:[['R',.52,.85],['L',.09,.85]],cx:[]},
- {id:'k_4e',name:'4-beat, two beats per arm stroke (Rushall: Sadovyi, Pellegrini, Ledecky)',w:.17,ev:[['L',.04,1],['R',.27,.65],['L',.54,1],['R',.77,.65]],cx:[]},
- {id:'6',name:'6-beat',w:.17,ev:[['L',.04,1],['R',.17,.55],['L',.33,.55],['R',.53,1],['L',.67,.55],['R',.83,.55]],cx:[]}];
+ {id:'k_ladl',name:'Adlington (clip): 2-beat, legs hang together on the breath',w:.26,ev:[['R',.52,.85],['L',.09,.85]],cx:[]}];
+const KGEN=KICKS.filter(k=>!/^k_/.test(k.id)||k.id==='k_4e').map(k=>k.id);
 const HEADS=[['low','Low: eyes on the pool bottom, head under'],['classic','Classic: waterline at the hairline, eyes forward']];
 const EXHALES=[['meas','Measured: short hold, then a long out-breath'],['trickle','Trickle, no hold'],['blow','Hold, then blow']];
 const BREATHS=[['r2','Every 2, right'],['l2','Every 2, left'],['b3','Every 3'],['h23','3:2: 3 strokes, 2 breaths (Hall Sr)']];
-const VIEWS=[['side','Side'],['under','Under, 3/4'],['front','Head-on'],['below','From below'],['top','Top'],['surface','Above water']];
+const VIEWS=[['side','Side'],['under','Under, 3/4'],['front','Head-on'],['below','From below'],['top','Top'],['surface','Above water'],['lback','Legs from behind'],['lside','Legs, side'],['lbelow','Legs from below']];
 const st={mouth:'ideal',asym:true,sr:35,sl:2.09,idc:-8,kick:'2',br:'r2',ex:'meas',head:'low',pull:'ideal',sty:null,body:'smpl',view:'side',speed:.5,play:true,trail:'body',preset:'r1500'};
 
 // ---------- body dimensions (1.72 m) ----------
@@ -296,7 +321,7 @@ Object.assign(PULLS,{a_sprint:{29:[0.74,0.22,0.21,[-0.35,-0.9,0.25],168],36:[0.5
 PULLNAMES.push(["a_sprint", "Sprint, straighter release · McCabe"],["a_colwin", "Backward plane · Colwin 2002"],["a_hall_sd", "Early press, early release · Hall shoulder-driven"],["a_swimsmooth", "Within elbow width · Swim Smooth"],["a_rushall", "Under the body · Rushall"],["tr_sjostrom", "Traced · Sjöström 50 m"],["tr_walsh", "Traced · Walsh"],["tr_huske", "Traced · Huske"]);
 const AUTHORS=[
  {id:"a_academic",name:"Academic consensus (measured)",sr:40,sl:2.45,idc:-8,kick:"6",br:"r2",ex:"meas",head:"low",pull:"ideal",sty:{"roll": 1.15, "sink": 2},about:"<b>Academic consensus: what elite distance swimmers were measured doing, with no coaching added.</b> Rate and length are mid-race elite men's 1500 m values: 40 cycles/min and 2.45 m (studies range 35–45/min, 2.2–2.6 m; Staunton 2025, Sidney 2011). Elite women at 800–1500 m swim about 40–46/min at 1.9–2.2 m. Arm timing is a slight catch-up, IdC −8 % (study means −7 to −10 %; Chollet 2000, Seifert 2004). The kick is a 6-beat, the commonest single pattern at 800 m pace (58 %; Chollet 2000), though elite finals mix 2-, 4- and 6-beat. One breath per cycle, a short hold, then a long out-breath (Cardelli 2000). Shoulders roll about 52°, hips about 41°. Trunk about 7°. The arm path is the measured path (McCabe 2008; Samson 2016). <i>Fill-ins:</i> breathing side (right), head depth and gaze (only drag was measured), entry width and recovery shape."},
- {id:"a_havriluk",name:"Havriluk · Approaching Perfect Freestyle",sr:35,sl:2.09,idc:0,kick:"2",br:"r2",ex:"trickle",head:"classic",pull:"havriluk",sty:{"roll": 1},about:"<b>Havriluk: the angled pull.</b> The hand does not go straight back. It enters straight in front of the shoulder, angled 40° down (APF p.112), and at once the elbow bends. The hand then travels on a slant to directly under the head, elbow at 90° (APF p.19), and turns to slant back out to under the thigh, where the arm locks (APF pp.15, 28). Each slant is about 13° to the body, which is 25° to the water (Misconceptions p.114; Swimming Science p.64). The palm faces back the whole way (70–75° pitch, APF p.106). No glide: arms in opposition, IdC 0 (APF p.113). Head still, waterline at the hairline, eyes 45° forward (APF p.8). Torso rolls 45° (Misconceptions p.79). Continuous out-breath (APF p.31). <i>My fill-in:</i> pace 35/min and 2.09 m (he gives no distance pace), the 2-beat kick (he allows 2, 4 or 6), breathing every 2 to the right, and the in-between key positions. Checked in the model from below: the hand enters in line with the shoulder, comes in to about 7 cm from the midline (under the side of the head) at the 90° elbow, about 15° to the body in and 9° out, with the hand at a median 72° to its path through the water."},
+ {id:"a_havriluk",name:"Havriluk · Approaching Perfect Freestyle",sr:37.5,sl:1.95,idc:0,kick:"6e",br:"r2",ex:"trickle",head:"classic",pull:"havriluk",sty:{"roll":1,"hav":1},about:"<b>Havriluk: his own model.</b> Built from the figures and text of <i>Approaching Perfect Freestyle</i>. Four positions, a quarter of a cycle apart. 1: the arm finishes straight, thumb at the front of the thigh (p.15). 2: the elbow points straight up over the shoulder, hand beside the body, fingertips just clear of the water (pp.16-17). 3: the arm is straight in front of the shoulder with the hand as its deepest part (p.18), and there is no stretch or glide: the elbow bends at once (pp.19-20, 26). 4: the hand is under the head with the elbow at 90° and pointing to the side (p.19). One arm is at 1 while the other is at 3, and at 2 while the other is at 4, so the arms are in opposition (IdC 0). Shoulders and hips roll together to 45°, most at positions 2 and 4. He breathes in while the arm lifts from 1 to 2. Head still, waterline at the hairline. Small, light kick with only a slight knee bend. 37.5 cycles/min comes from his worked example of opposition: 0.8 s under water and 0.8 s recovery (p.112). <i>Text and figures differ:</i> he writes that the arm should enter 40° downward (p.112), but his model is drawn at about 20°, and that is what you see here. <i>My fill-in:</i> 1.95 m per cycle (to match the speed of the reference model), breathing every 2 to the right, a 6-beat (he says most swimmers fall into it, and allows 2, 4 or 6), and the positions between his figures."},
  {id:"a_maglischo",name:"Maglischo · Swimming Fastest (2003)",sr:35,sl:2.09,idc:-8,kick:"2",br:"r2",ex:"trickle",head:"low",pull:"maglischo",sty:{"roll": 1.1},about:"<b>Maglischo, Swimming Fastest (2003).</b> Head low: at longer distances the waterline sits at or past the middle of the head (p.127). Roll is about 40–45° to the non-breathing side and 50–60° to the breathing side (p.128). The front arm stretches forward and in, like a ship's bow, only while the other arm is still pushing. The downsweep starts the instant the rear arm releases at the thigh; gliding after that is \"not recommended for any swimmer\" (pp.103, 129). The arm bends to about 90° by the catch and stays there as a paddle through a diagonal insweep to the midline and an upsweep out to the thigh (pp.105–113). Kick kept to the minimum at distance; two-beat is the distance swimmers' rhythm (p.120). One breath per cycle, slow out-breath with a final burst (p.130). My fill-in: stroke rate and length, the exact gap (he gives a rule, not a number), the 2-beat choice and the breathing side."},
  {id:"a_counsilman",name:"Counsilman · Science of Swimming (1968)",sr:35,sl:2.09,idc:0,kick:"2",br:"r2",ex:"trickle",head:"classic",pull:"counsilman",sty:{"roll": 0.8},about:"<b>Counsilman, The Science of Swimming (1968).</b> Waterline at the hairline: his towing test found more drag with the head higher (pp.20–21). Roll about 40° to the breathing side, 10–15° less to the other (p.56). No glide: the catch-up stroke \"probably set crawl swimming back twenty years\" (p.43). The pulling arm is at least half through when the other hand enters, and the new pull starts before the old one ends (pp.44–45). Elbow-up pull on an inverted question mark: straight, bent to about 100° halfway, then extending, crossing under the body and out to the side (pp.50–55). It is a push backward, not lift. Reduced kick at distance; 1500 m records were set with a two-beat (pp.28–33). One breath per cycle at distance, steady trickle out (pp.60, 66). My fill-in: stroke rate and length, the exact overlap value, the 2-beat choice and the breathing side."},
  {id:"a_colwin",name:"Colwin · Breakthrough Swimming (2002)",sr:35,sl:2.09,idc:0,kick:"2",br:"r2",ex:"trickle",head:"classic",pull:"a_colwin",sty:{"roll": 0.9},about:"<b>Colwin, Breakthrough Swimming (2002), his latest view.</b> The body rides tipped onto one side for most of the cycle, 35–45° each way, the roll driven by the arms (pp.40–41). The front arm reaches forward slowly, like a ship's prow, keeping the momentum of the pulling arm; \"as one hand finishes stroking, the other is already propelling\", so no gap (pp.52–53). The hand enters in front of the armpit, wrist hooked, elbow up and pointed out, bending to about 90° halfway, then a push to the hips, finishing with the arm not quite straight and the palm facing the body. He tries to pull \"in a direct backward plane\"; the in-and-out comes from the roll (p.52). Subdued kick at distance (p.54). Out-breath flows out with a final puff (p.53). My fill-in: stroke rate and length, the 2-beat choice, the head option and the breathing side."},
@@ -322,7 +347,18 @@ function lagL(){return st.lag||0}
 function holdOf(s){return st.asym?((bside()>0&&s==='L')||(bside()<0&&s==='R')?.02:0):0}
 // hang: the extended front hand holds still (fraction of the cycle), measured per swimmer from the clips; longer on the arm that leads during the breath
 function hangOf(s){const H=st.hang;if(!H)return 0;const b=bside();return b===0?(H[0]+H[1])/2:((b>0&&s==='L')||(b<0&&s==='R'))?H[0]:H[1]}
-function armKeys(h=0,H=0){
+// Havriluk's own model, read from the figures of Approaching Perfect Freestyle (Figs 4-1 to 4-4, 5-1 to 5-4) and his text. Four checkpoints a quarter of a
+// cycle apart: arm straight in front (.083 after entry), hand under the head (.333), arm straight at the thigh (.583), elbow straight up over the shoulder (.833).
+// t, name, cue, x, depth, z, palm normal, elbow pole (above water: upper-arm direction), elbow deg
+const HAV=[[0,'entry','entry',.62,-.08,.19,[-.5,-.86,0],[.35,.85,.3],140],[.04,'stretch','entry',.70,.12,.19,[-.4,-.9,0],[0,.8,.5],160],[.083,'catch','catch',.76,.315,.19,[-.4,-.92,0],[0,.6,.8],174],
+ [.167,'downsweep','pull',.56,.52,.12,[-.85,-.52,-.1],[.1,.35,.93],136],[.25,'deepest','pull',.28,.62,.04,[-.98,-.1,-.17],[.05,0,1],106],[.333,'hand under the head','pull',0,.62,-.05,[-1,0,-.1],[0,-.41,.91],90],
+ [.417,'min elbow','push',-.24,.55,.03,[-.99,.05,.12],[.1,0,1],102],[.5,'mid-push','push',-.48,.42,.11,[-.97,.2,.1],[.1,.3,.95],134],[.583,'release','release',-.68,.18,.16,[-.8,.3,-.52],[0,.7,.7],172],
+ [.64,'exit','recovery',-.60,.0,.22,[-.1,.1,-1],[-.85,.5,.2],150],[.75,'early recovery','recovery',-.40,-.05,.38,[-.6,0,-.8],[-.58,.8,.15],60],[.833,'mid-recovery','recovery',.0,-.06,.44,[-.95,0,-.3],[0,1,.06],55],[.917,'late recovery','recovery',.40,-.08,.30,[-.75,-.5,-.35],[.36,.92,.12],90]];
+const isHav=()=>!!(st.sty&&st.sty.hav&&st.pull==='havriluk');
+function havKeys(){const P=.5+st.idc/100,A=.083,m=t=>t<=A?t:t<=.583?A+(t-A)/.5*P:A+P+(t-.583)/.417*(1-A-P);
+ return {A,P,R:1-A-P,keys:HAV.map(([t,name,cue,x,d,z,n,pole,el])=>({t:m(t),name,cue,el,aoa:null,hold:false,p:V(x,SHY-d,z),n:V(...n).normalize(),pole:V(...pole).normalize()}))}}
+const BC=()=>isHav()?.71:.835; // middle of the breath: Havriluk has the swimmer inhale while the arm lifts from the thigh to over the shoulder
+function armKeys(h=0,H=0){if(isHav())return havKeys();
  const P=Math.min(.6,Math.max(.28,.5+st.idc/100)),R=.23-h,A=1-P-R; // measured: catch 36 %, exit about 77 % at IdC about -10 %
  H=Math.min(H,A-.12);const a1=(A-H)/3;
  const tm=H>0?(p=>p<=8?p/8*a1:p<=20?a1+(p-8)/12*H:p<=36?a1+H+(p-20)/16*(A-H-a1):A+(p<=77?(p-36)/41*P:P+(p-77)/23*R)):(p=>p<=36?p/36*A:p<=77?A+(p-36)/41*P:A+P+(p-77)/23*R);
@@ -359,7 +395,7 @@ function force(u){if(u<0||u>1)return 0;if(u<.12)return -.07*Math.sin(Math.PI*u/.
  const x=(u-.12)/.88;return Math.pow(x,1.6)*Math.pow(1-x,.7)/.405;}
 
 function bside(){return st.br==='r2'?1:st.br==='l2'?-1:0}
-function asym(){return st.asym?bside()*.02:0}
+function asym(){return st.asym&&!isHav()?bside()*.02:0}
 // kick events, mirrored for left-side breathing in the 3+1, left-entry beats shifted by the asymmetry
 function kickEv(kk){let ev=kk.ev.map(e=>e.slice()),cx=kk.cx.map(e=>e.slice());
  if(kk.id[0]==='4'&&bside()<0){const sw=l=>l==='L'?'R':'L';ev=ev.map(([l,t,z,w])=>[sw(l),wrap(t+.5),z,w]);cx=cx.map(([l,t])=>[sw(l),wrap(t+.5)])}
@@ -369,13 +405,13 @@ function breathOn(k){const m=(a,b)=>((a%b)+b)%b;if(st.br==='r2')return m(k,2)===
  if(st.br==='h23')return [0,1,3,4].includes(m(k,6)); // Hall: breathe R, L, none, L, R, none (2 breaths per 3 strokes)
  return m(k,3)===0;}
 function breathAt(T){let v=0,side=0;const k0=Math.floor(2*T);
- for(let k=k0-3;k<=k0+1;k++){if(!breathOn(k))continue;const c=k/2+.835;const b=bump((T-(c-.165))/.33);if(b>v){v=b;side=(((k%2)+2)%2===0)?1:-1}}
+ for(let k=k0-3;k<=k0+1;k++){if(!breathOn(k))continue;const c=k/2+BC();const b=bump((T-(c-.165))/.33);if(b>v){v=b;side=(((k%2)+2)%2===0)?1:-1}}
  return {v,side};}
 // air: inhale while the mouth is out, then hold, then breathe out until the next inhale.
 // Measured (Cardelli 2000, Lerda & Cardelli 2003, experts at 800 m pace): in about 20 % of the cycle, hold about 9 %, out about 71 %, out through entry, catch, pull and push.
 const IN0=.145,IN1=.055;
 function airAt(T){let prev=null,next=null;const k0=Math.floor(2*T);
- for(let k=k0-8;k<=k0+8;k++){if(!breathOn(k))continue;const c=k/2+.835;if(c-IN0<=T)prev=c;else if(next===null)next=c;}
+ for(let k=k0-8;k<=k0+8;k++){if(!breathOn(k))continue;const c=k/2+BC();if(c-IN0<=T)prev=c;else if(next===null)next=c;}
  if(prev===null||next===null)return {ph:'out',f:.5};
  if(T<prev+IN1)return {ph:'in',f:0};
  const gap=(next-IN0)-(prev+IN1),u=(T-prev-IN1)/gap,ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -387,11 +423,11 @@ const AIRNAME={in:'in',hold:'hold',out:'out',blow:'blow'};
 // ---------- pose ----------
 function pose(T){
  const K=armKeys(),t=wrap(T),o={K};
- const peak=K.A+.01,br=breathAt(T);
+ const HV=isHav(),peak=HV?.333:K.A+.01,br=breathAt(T),BX=HV?0:BREATH_EXTRA,HL=HV?0:.06,RH=HV?ROLL_S:ROLL_H;
  const Y=st.sty||STY0;
  let roll=ROLL_S*Y.roll*Math.cos(TAU*(t-peak));
- roll+=-br.side*BREATH_EXTRA*br.v; // breathing side rolls up more
- const hroll=ROLL_H*Y.roll*(Y.hip??1)*Math.cos(TAU*(t-peak-.06))-br.side*BREATH_EXTRA*br.v*.5;o.roll=roll;o.hroll=hroll;o.br=br;
+ roll+=-br.side*BX*br.v; // breathing side rolls up more
+ const hroll=RH*Y.roll*(Y.hip??1)*Math.cos(TAU*(t-peak-HL))-br.side*BX*br.v*.5;o.roll=roll;o.hroll=hroll;o.br=br;
  o.headRoll=roll*.75-br.side*br.v*52*D; // head turns with the roll until the mouth reaches the trough (Havriluk: lower mouth corner at the surface; one goggle in)
  // head carriage. Low (modern): gaze about 80-85 deg below horizontal, crown about 3 cm under still water (estimate; Hall Sr, Taormina, Mason, Cortesi & Gatta 2015).
  // Classic: waterline at the hairline, eyes about 45 deg forward (Counsilman 1968, Havriluk). On the breath the face turns into the trough, pitch eases toward neutral.
@@ -404,7 +440,7 @@ function pose(T){
   const sh=rotX(V(pr>0?.05*pr*pr:.02*pr,.03+.012*Math.max(0,pr),sg*(SHW-.01*Math.max(0,pr))),roll).add(V(0,Y0,0));
   const W0=m(Wr),pole=m(nlerp(K.keys,ta,'pole')),n=m(nlerp(K.keys,ta,'n'));
   const dat=dataAt(K.keys,ta),L2=FA+HAND,dd=Math.sqrt(UA*UA+L2*L2-2*UA*L2*Math.cos(dat.el*D));
-  const kt=nm=>K.keys.find(k=>k.name===nm).t,sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+  const kt=nm=>(K.keys.find(k=>k.name===nm)||K.keys.find(k=>k.name==='stretch')).t,sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
   const tEx=kt('exit'),tEr=kt('early recovery'),tLr=kt('late recovery');
   const airOf=tq=>tq<tEx?0:tq<tEr?sm((tq-tEx)/(tEr-tEx)):tq<tLr?1:1-sm((tq-tLr)/(1-tLr)),air=airOf(ta);
   const armAt=tq=>{const W0q=m(interp(K.keys,tq,'p')),pq=m(nlerp(K.keys,tq,'pole')),el=dataAt(K.keys,tq).el,aq=airOf(tq);
@@ -439,18 +475,18 @@ function pose(T){
   let Dn=0,Kn=0,C=0;
   const KE=kickEv(kk);for(const [leg,ti,sz,wi] of KE.ev){if(leg!==s)continue;const w=wi||kk.w; // optional per-beat width (quick bunched beats)
    Dn=Math.max(Dn,sz*bump(wrap(t-ti)/w));Kn=Math.max(Kn,sz*bump(wrap(t-ti+.5*w)/w));}
-  for(const [leg,ti] of KE.cx){if(leg===s)C=Math.max(C,bump(wrap(t-ti+.08)/.22));}
+  let Co=0;for(const [leg,ti] of KE.cx){const q=bump(wrap(t-ti+.08)/.22);if(leg===s)C=Math.max(C,q);else Co=Math.max(Co,q);}Kn*=1-.7*C;
   // rest pose = the observed bent-knee hang; a small continuous drift keeps the legs alive between beats (visual, not measured)
   const drift=Math.sin(TAU*(2*t+(s==='R'?0:.5)));
-  const a=(-3+13.6*Dn+1.5*drift)*D,b=(14+22.4*Kn-3*Dn+2*drift)*D; // amplitude set so the 2-beat centre-of-foot travel is about 0.36 m, McCabe 2008 (distance swimmers, 400 m pace; centre of foot = midpoint of ankle and big toe)
+  const am=kk.am||1,kb=kk.kb||1,k0=kk.k0??14,a=(-3+13.6*Dn*am+10*Co*Math.max(0,1-Dn)-4*C*Dn+1.5*drift)*D,b=(k0+22.4*Kn*kb-3*Dn*Math.min(1,k0/14)+2*drift)*D; // amplitude set so the 2-beat centre-of-foot travel is about 0.36 m, McCabe 2008 (distance swimmers, 400 m pace; centre of foot = midpoint of ankle and big toe)
   const hip=rotX(V(HIPX,0,sg*HIPW),hroll).add(V(0,Y0,0));
   const dir=(ang)=>rotX(V(-Math.cos(ang),-Math.sin(ang),-sg*.28*C).normalize(),hroll);
   const kn=hip.clone().add(dir(a).multiplyScalar(TH)),an=kn.clone().add(dir(a-b).multiplyScalar(SH));
   const ft=an.clone().add(dir(a-b+(20-10*Dn)*D).multiplyScalar(FOOT)).add(V(0,0,-sg*.025)); // pointed foot: about 15-20 deg off the shin line toward the top of the foot (ankle ~70-80 deg plantar-flexed); the downbeat presses it nearer in line; toes turned slightly in
   // a crossing leg goes over the top of the other (the top leg of the rolled body): Maglischo 1993 p.384, 2003 pp.122-123, the bottom
   // leg kicks up and in while the same-side leg crosses over it. Lift it toward the top while it crosses, most at the ankle.
-  if(C>0){const up=rotX(V(0,1,0),hroll).multiplyScalar(.18*(u=>u*u*(3-2*u))(Math.min(1,C/.35)));kn.add(up.clone().multiplyScalar(.8));an.add(up);ft.add(up);} // up early in the crossing, knee nearly as much (the crossing turns the whole leg in from the hip)
-  o['leg'+s]={hip,kn,an,ft,down:Dn>.35,Dn,C};
+  if(C>0){const up=rotX(V(0,1,0),hroll).multiplyScalar(.07*(u=>u*u*(3-2*u))(Math.min(1,C/.35)));kn.add(up.clone().multiplyScalar(.8));an.add(up);ft.add(up);} // up early in the crossing, knee nearly as much (the crossing turns the whole leg in from the hip)
+  o['leg'+s]={hip,kn,an,ft,down:Dn>.35,Dn,Kn,C};
  }
  // legs are solid: a crossing leg passes over or under the other at the ankles, never through it.
  // Sample knee->ankle->toe on both legs; where two points are closer than the two limb radii, move the crossing leg apart
@@ -640,7 +676,7 @@ function apply(o){
  }
 }
 // ---------- human figures: each bone is turned and moved onto the joints pose() computes ----------
-// SMPL-Body (Max Planck Institute for Intelligent Systems, CC BY 4.0): distance-swimmer build, scaled to 1.72 m; Anny (CC0 MakeHuman mesh), male swimmer build; Xbot mannequin from the three.js examples
+// SMPL-Body (Max Planck Institute for Intelligent Systems, CC BY 4.0): distance-swimmer build, scaled to the model height; Anny (CC0 MakeHuman mesh), male swimmer build; Xbot mannequin from the three.js examples
 const RIGS={};
 const wpos=o=>o.getWorldPosition(new THREE.Vector3());
 function rigFrom(root,B,names,mats){root.updateMatrixWorld(true);
@@ -797,8 +833,8 @@ let cacheKey='',cache=[];
 function poseCache(tt){const key=[st.idc,st.br,st.kick,st.asym,st.pull,JSON.stringify(st.sty)].join();if(key!==cacheKey){cache=[];cacheKey=key}
  const i=Math.round(wrap(tt)*200)%200;return cache[i]||(cache[i]=pose(i/200));}
 
-function setView(v){st.view=v;const P={side:[-.15,-.15,2.7],under:[1.3,-1.1,1.7],front:[2.6,-.35,.01],below:[-.1,-2.0,.01],top:[-.1,3.4,.01],surface:[1.5,.9,1.6]}[v];
- cam.position.set(...P);ctl.target.set(-.1,v==='surface'?-.05:-.25,0);ctl.update();}
+function setView(v){st.view=v;const P={side:[-.15,-.15,2.7],under:[1.3,-1.1,1.7],front:[2.6,-.35,.01],below:[-.1,-2.0,.01],top:[-.1,3.4,.01],surface:[1.5,.9,1.6],lback:[-2.75,-.34,.28],lside:[-1.05,-.28,1.45],lbelow:[-1.05,-1.6,.01]}[v],LG=v[0]==='l';
+ cam.position.set(...P);ctl.target.set(LG?-1.05:-.1,v==='surface'?-.05:LG?-.22:-.25,0);ctl.update();}
 
 // ---------- UI ----------
 function seg_(id,items,key,cb){const el=$(id);el.innerHTML='';for(const [v,n] of items){const b=document.createElement('button');b.textContent=n;b.dataset.v=v;
@@ -807,7 +843,8 @@ seg_('presets',PRESETS.map(p=>[p.id,p.name]),'preset',v=>{const p=PRESETS.find(x
 seg_('views',VIEWS,'view',setView);
 for(const [rowId,LIST] of [['sprints',SPRINTS],['authors',AUTHORS],['types',TYPES],['swimmers',SWIMMERS],['rushall',RUSHALL]])seg_(rowId,LIST.map(p=>[p.id,p.name]),'preset',v=>{const p=LIST.find(x=>x.id===v);Object.assign(st,{sr:p.sr,sl:p.sl,idc:p.idc,kick:p.kick,br:p.br,ex:p.ex,head:p.head,pull:p.pull||'ideal',hang:p.hang||null,lag:p.lag||0,sty:Object.assign({},STY0,p.sty)});trBuf.length=0});
 seg_('pulls',PULLNAMES,'pull',()=>{st.preset='';trBuf.length=0});
-seg_('kicks',KICKS.map(k=>[k.id,k.name]),'kick',()=>st.preset='');
+const kickPick=()=>{st.preset='';if(st.view[0]!=='l')setView('lback')};
+seg_('kicks',KICKS.filter(k=>KGEN.includes(k.id)).map(k=>[k.id,k.name]),'kick',kickPick);seg_('kicks2',KICKS.filter(k=>!KGEN.includes(k.id)).map(k=>[k.id,k.name]),'kick',kickPick);
 seg_('breaths',BREATHS,'br',()=>st.preset='');
 seg_('exhales',EXHALES,'ex');seg_('mouths',[['ideal','Ideal: just clear, lower corner on the surface'],['race','As raced: upper lip clear, lower lip in the trough']],'mouth');
 seg_('heads',HEADS,'head');
@@ -886,7 +923,7 @@ for(const d of document.querySelectorAll('#bar .menu'))d.addEventListener('toggl
  const p=d.querySelector('.pan');p.style.left='0px';const r=p.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-8);if(over>0)p.style.left=(-over)+'px';}); // keep the panel inside the window
 function sync(){
  {const p=PRESETS.find(x=>x.id===st.preset)||SPRINTS.find(x=>x.id===st.preset)||AUTHORS.find(x=>x.id===st.preset)||TYPES.find(x=>x.id===st.preset)||SWIMMERS.find(x=>x.id===st.preset)||RUSHALL.find(x=>x.id===st.preset);$('about').innerHTML=p?p.about:'<b>Custom.</b> You changed a control, so this is no longer one of the named styles.';}
- for(const [id,key] of [['presets','preset'],['views','view'],['kicks','kick'],['breaths','br'],['exhales','ex'],['mouths','mouth'],['heads','head'],['trails','trail'],['speeds','speed'],['pulls','pull'],['bodies','body'],['sprints','preset'],['authors','preset'],['types','preset'],['swimmers','preset'],['rushall','preset']])
+ for(const [id,key] of [['presets','preset'],['views','view'],['kicks','kick'],['kicks2','kick'],['breaths','br'],['exhales','ex'],['mouths','mouth'],['heads','head'],['trails','trail'],['speeds','speed'],['pulls','pull'],['bodies','body'],['sprints','preset'],['authors','preset'],['types','preset'],['swimmers','preset'],['rushall','preset']])
   for(const b of $(id).children)b.classList.toggle('on',String(st[key])===b.dataset.v);
  $('asym').checked=st.asym;$('sr').value=st.sr;$('sl').value=st.sl;$('idc').value=st.idc;
  $('srv').textContent=st.sr+' /min';$('slv').textContent=st.sl.toFixed(2)+' m';$('idcv').textContent=(st.idc>0?'+':'')+st.idc+' %';
@@ -907,6 +944,30 @@ function readouts(o){
  const c=CUES[r.dat.cue];$('phase').textContent='Right arm: '+c[0]+' · '+r.dat.name;$('cue').textContent=(st.pull!=='ideal'&&r.u>=-.05&&r.u<=1?'Pull path: '+PULLNAMES.find(p=>p[0]===st.pull)[1]+(st.pull==='tr_huske'?' (yellow; grey = ideal path; forward and sideways traced from the race clip, camera below the swimmer; depth and palm kept from the ideal because a view from below cannot see them)':st.pull.startsWith('tr_')?' (yellow; grey = ideal path; forward and depth traced from the race clip, sideways position and palm kept from the ideal because a side view cannot see them)':' (the author\'s described path, yellow; grey = ideal path; differences are mostly sideways, best seen From below or Head-on)'):c[1])+(o.br.v>.3?' · breathing '+(o.br.side>0?'right':'left'):'');
  const kk=KICKS.find(k=>k.id===st.kick);$('tag').textContent=`${kk.name} · ${BREATHS.find(b=>b[0]===st.br)[1].toLowerCase()} · IdC ${st.idc}%`+(asym()?` (breathing side ${st.idc-2}%, other ${st.idc+2}%)`:'');
 }
+// kick strip: one row per leg, one stroke cycle. Yellow = downbeat, pink = crossing over the other leg, empty = the leg hangs or rises
+const ks=$('kstrip'),kx=ks.getContext('2d');
+function kickStrip(o){const kk=KICKS.find(k=>k.id===st.kick),KE=kickEv(kk),w=ks.width,L=110,pw=w-L-16,yR=62,yL=112,X=t=>L+t*pw,am=kk.am||1;
+ kx.clearRect(0,0,w,ks.height);kx.font='15px system-ui';kx.textBaseline='middle';
+ const span=(a,l,f)=>{a=wrap(a);f(a,Math.min(1,a+l));if(a+l>1)f(0,a+l-1)};
+ for(const [s,off,y,c] of [['R',0,10,'#ff7a59'],['L',.5+lagL(),26,'#4fc3f7']]){const K=armKeys(holdOf(s),hangOf(s));kx.fillStyle=c;kx.fillText(s==='R'?'right arm':'left arm',6,y);
+  kx.globalAlpha=.3;span(off,K.A,(a,b)=>kx.fillRect(X(a),y-6,(b-a)*pw,12));kx.globalAlpha=.85;span(off+K.A,K.P,(a,b)=>kx.fillRect(X(a),y-6,(b-a)*pw,12));kx.globalAlpha=1;
+  kx.fillStyle='#fff';kx.font='11px system-ui';kx.fillText('enters',X(wrap(off))+4,y);kx.fillText('pull and push',X(wrap(off+K.A))+4,y);kx.font='15px system-ui'}
+ for(const [s,y] of [['R',yR],['L',yL]]){kx.fillStyle='#c4d6df';kx.fillText(s==='R'?'right leg':'left leg',6,y);kx.strokeStyle='#35505f';kx.beginPath();kx.moveTo(L,y-16);kx.lineTo(L+pw,y-16);kx.stroke();
+  for(const [leg,ti,sz,wi] of KE.ev)if(leg===s){const ww=wi||kk.w;kx.fillStyle='#ffd21f';for(const sh of [0,-1]){kx.beginPath();let on=false;for(let i=0;i<=40;i++){const t=ti+sh+ww*i/40;if(t<0||t>1)continue;const q=X(t),yy=y-16+38*sz*Math.sqrt(am)*bump(i/40);on?kx.lineTo(q,yy):(kx.moveTo(q,y-16),kx.lineTo(q,yy));on=q}if(on!==false){kx.lineTo(on,y-16);kx.fill()}}}
+  for(const [leg,ti] of KE.cx)if(leg===s)span(ti-.08,.22,(a,b)=>{kx.fillStyle='#ff6bd0';kx.fillRect(X(a),y-14,(b-a)*pw,14);kx.fillStyle='#2b0820';kx.font='600 12px system-ui';if(b-a>.12)kx.fillText('crosses over',X(a)+6,y-7);kx.font='15px system-ui'})}
+ kx.fillStyle='#8fa9b6';kx.font='12px system-ui';kx.fillText('0 % = right hand enters',L,145);kx.textAlign='right';kx.fillText('one stroke cycle',L+pw,145);kx.textAlign='left';
+ kx.strokeStyle='#fff';kx.lineWidth=2;kx.beginPath();kx.moveTo(X(wrap(T)),2);kx.lineTo(X(wrap(T)),136);kx.stroke();kx.lineWidth=1;
+ const R=o.legR,Q=o.legL,a=[];if(R.C>.25)a.push('right leg crosses over');if(Q.C>.25)a.push('left leg crosses over');if(R.Dn>.25)a.push('right leg kicks down');if(Q.Dn>.25)a.push('left leg kicks down');
+ $('know').textContent=a.length?a.join(' · '):'legs hang';
+ if(kickStrip.id!==kk.id){kickStrip.id=kk.id;$('kname').textContent=kk.name;$('kwho').textContent=kk.who||'Counted by eye in this swimmer\'s race clip.'}}
+// in the leg views: foot paths over one cycle, and a coloured line along the leg that is kicking or crossing
+const footT={},legHi={};for(const [s,c] of [['R',0xff7a59],['L',0x4fc3f7]]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(201*3),3));footT[s]=new THREE.Line(g,new THREE.LineBasicMaterial({color:c}));footT[s].frustumCulled=false;body.add(footT[s]);
+ legHi[s]=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,8),new THREE.MeshBasicMaterial({color:0xffd21f,depthTest:false,transparent:true}));m.renderOrder=9;m.visible=false;body.add(m);return m})}
+let footK='';
+function legMarks(o){const on=st.view[0]==='l';for(const s of['R','L']){footT[s].visible=on;for(const m of legHi[s])m.visible=false;if(!on)continue;
+  const g=o['leg'+s],col=g.C>.25?0xff6bd0:g.Dn>.25?0xffd21f:0;if(col)[[g.kn,g.an],[g.an,g.ft]].forEach(([a,b],i)=>{const m=legHi[s][i],d=b.clone().sub(a);m.visible=true;m.material.color.setHex(col);m.position.copy(a).add(b).multiplyScalar(.5);m.scale.y=d.length();m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())})}
+ if(!on)return;const k=[st.kick,st.br,st.idc,st.preset,JSON.stringify(st.sty)].join();if(k===footK)return;footK=k;
+ for(let i=0;i<=200;i++){const q=pose(i/200);for(const s of['R','L']){const f=q['leg'+s].ft;footT[s].geometry.attributes.position.setXYZ(i,f.x,f.y,f.z)}}for(const s of['R','L'])footT[s].geometry.attributes.position.needsUpdate=true}
 // chart
 const ch=$('chart'),cx=ch.getContext('2d');
 function chart(o){const w=ch.width,h=ch.height,L=60,R=20,top=14,bot=34,pw=w-L-R,ph=h-top-bot;
@@ -922,7 +983,7 @@ function chart(o){const w=ch.width,h=ch.height,L=60,R=20,top=14,bot=34,pw=w-L-R,
  const kk=KICKS.find(k=>k.id===st.kick);
  for(const [leg,ti,sz] of kickEv(kk).ev){const x=L+ti*pw;cx.fillStyle='#ffd21f';cx.fillRect(x-2,h-bot+4,4,8+10*sz);cx.fillText(leg,x+4,h-bot+16)}
  // breath markers on this cycle
- const c0=Math.floor(T);for(let k=2*c0-2;k<=2*c0+2;k++){if(!breathOn(k))continue;const c=k/2+.835-c0;if(c>=0&&c<=1){cx.fillStyle='#e6f1f6';cx.fillText('breath '+((k%2+2)%2?'L':'R'),L+c*pw-20,top+14)}}
+ const c0=Math.floor(T);for(let k=2*c0-2;k<=2*c0+2;k++){if(!breathOn(k))continue;const c=k/2+BC()-c0;if(c>=0&&c<=1){cx.fillStyle='#e6f1f6';cx.fillText('breath '+((k%2+2)%2?'L':'R'),L+c*pw-20,top+14)}}
  {const AC={in:'#7ee081',hold:'#ffd21f',out:'#4fa3c7',blow:'#ff5a5a'},c0=Math.floor(T);for(let i=0;i<200;i++){const a=airAt(c0+i/200);cx.fillStyle=AC[a.ph];cx.globalAlpha=a.ph==='out'?.35+.5*Math.min(1,a.f):.9;cx.fillRect(L+i/200*pw,top+20,pw/200+1,6)}cx.globalAlpha=1;
   cx.fillStyle='#9db5c2';cx.fillText('air',4,top+27);}
  cx.fillStyle='#ff7a59';cx.fillText('right',4,y0-ph*.4);cx.fillStyle='#4fc3f7';cx.fillText('left',4,y0-ph*.2);
@@ -932,12 +993,12 @@ function resize(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,
 addEventListener('resize',resize);
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(st.play){const d=dt*st.speed;simT+=d;T+=d*st.sr/60}
- body.rotation.z=PITCH+((st.sty||STY0).sink||0)*D;O=pose(T);apply(O);humanApply(O);updTrail(O);readouts(O);chart(O);updBubbles(O,st.play?dt*st.speed:0);
+ body.rotation.z=PITCH+((st.sty||STY0).sink||0)*D;O=pose(T);apply(O);humanApply(O);updTrail(O);readouts(O);kickStrip(O);legMarks(O);chart(O);updBubbles(O,st.play?dt*st.speed:0);
  {const v=speed();if(Math.abs(v-WAVE.v)>.005||!wave.userData.done){WAVE.v=v;waterUniforms.uV.value=v;updWave();wave.userData.done=true}}
  const off=wrap(simT*speed()),fx=-(simT*speed()%1);floor.position.x=fx;ropes.position.x=-(simT*speed()%.9);
  ctl.update();renderer.render(scene,cam);drawAngles(O);requestAnimationFrame(frame)}
 sync();setView('side');resize();
-{const h=new URLSearchParams(location.hash.slice(1));if(h.get('view'))setView(h.get('view'));if(h.get('ex'))st.ex=h.get('ex');if(h.get('head'))st.head=h.get('head');if(h.get('body'))st.body=h.get('body');if(h.get('pull'))st.pull=h.get('pull');if(h.get('t')){T=+h.get('t');st.play=false;sync()}if(h.get('preset')){const b=[...$('presets').children,...$('sprints').children,...$('authors').children,...$('types').children,...$('swimmers').children,...$('rushall').children].find(x=>x.dataset.v===h.get('preset'));b&&b.click()}}
+{const h=new URLSearchParams(location.hash.slice(1));if(h.get('kick'))setTimeout(()=>{st.kick=h.get('kick');sync()},0);if(h.get('view'))setView(h.get('view'));if(h.get('ex'))st.ex=h.get('ex');if(h.get('head'))st.head=h.get('head');if(h.get('body'))st.body=h.get('body');if(h.get('pull'))st.pull=h.get('pull');if(h.get('t')){T=+h.get('t');st.play=false;sync()}if(h.get('preset')){const b=[...$('presets').children,...$('sprints').children,...$('authors').children,...$('types').children,...$('swimmers').children,...$('rushall').children].find(x=>x.dataset.v===h.get('preset'));b&&b.click()}}
 if(location.hash.includes('check')){const out={};for(const s of['R','L']){let mx=0,at=0,prev=null;const q=new THREE.Quaternion();
  for(let i=0;i<=1000;i++){const o=pose(i/1000),a=o[s];const x=a.fing.clone().cross(a.n).normalize();q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,a.fing,a.n));
   if(prev){const d=2*Math.acos(Math.min(1,Math.abs(prev.dot(q))))/D;if(d>mx){mx=d;at=i/1000}}prev=q.clone()}out[s]=[mx.toFixed(1),at];let me=0,mt=0,pe=null,pf=null,mf=0,mft=0;for(let i=0;i<=1000;i++){const a=pose(i/1000)[s];if(pe){const d=a.E.distanceTo(pe);if(d>me){me=d;mt=i/1000}const f=Math.acos(Math.min(1,a.fing.dot(pf)))/D;if(f>mf){mf=f;mft=i/1000}}pe=a.E.clone();pf=a.fing.clone()}out[s+'elbowJump_mm']=[(me*1000).toFixed(1),mt];out[s+'fingerTurn']=[mf.toFixed(2),mft];if(s==='R'){const seq=[];let p=null,pe=null;for(let i=780;i<=900;i+=5){const a=pose(i/1000).R;if(p)seq.push(i+':'+(Math.acos(Math.min(1,a.fing.dot(p)))/D).toFixed(1)+'/'+Math.round(a.elbow)+'/'+(a.E.distanceTo(pe)*1000).toFixed(0));p=a.fing.clone();pe=a.E.clone()}out.seq=seq.join(' ')}}
