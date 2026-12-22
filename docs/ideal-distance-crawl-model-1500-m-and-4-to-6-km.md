@@ -110,7 +110,7 @@ Hand speed about 1.8 m/s in the glide, 2.1 in the pull and 2.6 in the push (Koga
 
 ### How much elbow bend, and how high?
 
-- **Bend.** Sixteen skilled swimmers averaged 134° during the pull at full effort ([Suito et al. 2017](https://doi.org/10.1080/02640414.2016.1221517)). On a mechanical arm the average torque was 110° 33.7 Nm, 135° 42.7, 160° 49.0 and straight 38.6 ([Lauder & Dabnichki 2005](https://doi.org/10.1016/j.jbiomech.2005.05.026)). So do not chase a tight 90° bend.
+- **Bend.** The elbow closes from about 152° at the catch to about 105° under the shoulder (McCabe 2008). Sixteen skilled swimmers averaged 134° over that part at full effort ([Suito et al. 2017](https://doi.org/10.1080/02640414.2016.1221517)). On a mechanical arm the average torque was 110° 33.7 Nm, 135° 42.7, 160° 49.0 and straight 38.6 ([Lauder & Dabnichki 2005](https://doi.org/10.1016/j.jbiomech.2005.05.026)). So let the elbow bend as the hand comes under the shoulder, but do not force a tight 90° at the catch.
 - **Height.** What went with speed was how high the elbow sat, not how far it bent (r = −0.68). Aim for the elbow out to the side and above the hand from the start of the pull.
 - **Grip.** At a 160° elbow, whole-arm drag is near its maximum from about 50° to 140° of shoulder angle ([Gardano & Dabnichki 2006](https://doi.org/10.1016/j.jbiomech.2005.10.005)). Before that, extend and do not press.
 - **Path.** Mostly straight back with a slight natural curve. The S-pull is not current advice.

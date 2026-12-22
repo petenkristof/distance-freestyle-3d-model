@@ -86,7 +86,7 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 |---|---|---|---|
 | Lauder & Dabnichki 2005, Table 3 | Mechanical arm in water, elbow fixed | Average shoulder torque: **110° 33.7 Nm; 135° 42.7; 160° 49.0; 180° 38.6** | measured, model arm |
 | Gardano & Dabnichki 2006 | The same arm in a wind tunnel | Highest drag coefficient at **160°** (about 1.3), straight about 1.2, 135° about 1.0 | measured, model arm |
-| Suito et al. 2017, Table 1 | 16 skilled men, all-out 25 m | Average elbow **133.5 ± 6.0°** during the pull; 6 novices 126 ± 13° | measured, swimmers |
+| Suito et al. 2017, Table 1 | 16 skilled men, all-out 25 m | Average elbow **133.5 ± 6.0°** from the first backward motion until the hand is under the shoulder; 6 novices 126 ± 13° | measured, swimmers |
 | McCabe 2008 (section 1) | 400 m pace | 152° at the catch, about 105° under the shoulder, smallest 95–100° | measured, swimmers |
 | Nakashima et al. 2012, Fig. 14 | Computer search for best efficiency | About 129° at the catch, 114° under the shoulder (read off the drawing, ±10°) | simulation |
 | Nakashima et al. 2012, Fig. 8 | Computer search for top speed | About 96° at the catch, 90° soon after, 103° under the shoulder (read off, ±10°) | simulation |
@@ -109,7 +109,19 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 
 **Straight or S-shaped?** The S-pull is no longer the usual advice. Reviews and flow studies favour a mostly straight-back pull with a slight natural curve and no extra sculling (van Houwelingen 2017; von Loebbecke & Mittal 2012). The Nakashima simulation is the exception: it chose an S at a slower stroke rate, and it is the only search for the most *efficient* stroke that we found.
 
-**MOST EFFICIENT STROKE on the model page: the simulated S-shaped pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The paper found it at 1.3 s per stroke and about 1.7 m/s. The model page plays the same arm path at distance pace.
+**MOST EFFICIENT STROKE on the model page: the measured arm.** No study has compared whole strokes and found one most efficient arm path in real swimmers. The model therefore uses what skilled swimmers were measured doing: elbow 152° at the catch, about 105° under the shoulder, smallest about 100°, about 140° at the end of the push. McCabe and Suito agree here. Suito's 134° is the *average* from the catch to the shoulder, not the angle under the shoulder; the model averages 134° over the same part. The hand goes in front of the shoulder, in under the body, then out to the thigh. The palm faces back and the fingers are slightly open in the water.
+
+| Checked against | Measured | Model |
+|---|---|---|
+| Catch, % of the cycle (Seifert 2004, 14 elite men, 1500 m pace) | 34 ± 6 | about 34 |
+| Hand under the shoulder, % of the cycle (same) | about 55 | about 56 |
+| Average elbow, catch to shoulder (Suito 2017) | 133.5 ± 6.0° | 134° |
+| High-elbow index (Suito 2017) | 17.7 ± 13.6° | 11° |
+| Deepest fingertip | 66 cm (McCabe 2008), 79 cm (Payton 1999) | 77 cm |
+
+The model's shoulder sits lower than McCabe's swimmers', so its hand and elbow both run about 15–18 cm deeper than theirs after scaling for height.
+
+**Simulated S-pull on the model page: the computer search, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The paper found it at 1.3 s per stroke and about 1.7 m/s. The model page plays the same arm path at distance pace.
 
 | Part of the cycle | Whole arm below horizontal | Elbow | Hand | Average in swimmers (model) |
 |---|---|---|---|---|
