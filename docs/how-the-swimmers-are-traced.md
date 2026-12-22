@@ -32,19 +32,42 @@ This is a small sample marked by one eye, so treat it as a guide. Left and right
 4. **Left and right get swapped.** From the side, both ankles or both wrists can land on the same visible limb. Kick beats are therefore counted by hand, not by the tracker.
 5. **Side view only gives two dimensions.** Forward and depth can be read. Distance from the midline cannot, and it is filled in from other sources.
 6. **Camera tilt changes the body angle.** Only level shots are used for body and leg angles.
-7. **Broadcast video is short, compressed and often slowed down.** Repeated frames are skipped, and many clips give only one to three usable pulls.
+7. **Broadcast video is short, compressed and often slowed down.** Repeated frames are skipped, and many clips give only one or two usable pulls.
 8. **The tracer slowed down the longer it stayed open**, from about 8 to 25 minutes for clips of similar length. Starting it fresh for each clip avoids this.
 9. **Elbow flicker.** Early models had an elbow that moved back, then forward, then back again in mid-pull. That was our own path fitting, not the swimmers. Every style is now tested for it.
 
 ## Which swimmer styles are really traced
 
-- **Arm traced from footage:** Ledecky (Rio 2016), Manaudou (Budapest 2006), Hackett (Montreal 2005, 1500 m), Sun Yang (London 2012), Mellouli (Rome 2009), Paltrinieri (Rio 2016), Sjöström, Walsh and Huske (Paris 2024).
-- **Arm not traced yet:** the other swimmer styles use the ideal model's arm (Jensen uses Counsilman's), with the swimmer's own stroke rate, timing, breathing or kick where these could be found.
+*Updated 22 December 2026.*
+
+The clips were run through the tracker twice, once as they are and once mirrored, and single frames were joined into full strokes. That gave 853 strokes in 32,427 frames. A swimmer is used only with at least three clean pulls and with a shot that supports the name: a cap, a name graphic, a national suit, or a caption with nothing in the picture against it.
+
+| Swimmer | Race or film | Clean pulls |
+|---|---|---|
+| Katie Ledecky | 800 m, Rio 2016 (Tokyo, Paris and Kazan agree) | 54 |
+| Sun Yang | 1500 m, London 2012 | 33 |
+| Gregorio Paltrinieri | 1500 m, Rio 2016 | 24 |
+| Oussama Mellouli | 1500 m, Rome 2009 | 19 |
+| Laure Manaudou | 400 and 800 m, Athens 2004 | 14 |
+| Zhang Lin | 800 m, Rome 2009 | 8 |
+| Ian Thorpe | 400 m, Athens 2004 | 6 |
+| Tom Dolan | medley, freestyle leg, Sydney 2000 | 5 |
+| Ariarne Titmus | 800 m, Birmingham 2022 | 3, weak |
+| Mel Benson, Shelley Taylor-Smith, Dan Smith, Rada Owen, Nathan Adrian | technique films | 43, 27, 18, 10, 7 |
+| Natalie Coughlin | technique film | 3, weak |
+
+Sjöström, Walsh and Huske (Paris 2024) keep an older trace from few pulls that has not been checked in this way.
+
+**Arm not traced:** all other swimmer styles use the ideal model's arm (Jensen uses Counsilman's), with the swimmer's own stroke rate, timing, breathing or kick where these could be found. The text of each style says why.
+
+**Corrected on this date.** Several clips turned out to show another swimmer than the caption says. The old Hackett arm was removed: it came from three pulls that did not pass the check. Finke, Short, Adlington, Friis, Bennett, Pellegrini and Quadarella are not traced, because the swimmer in the shot is somebody else, cannot be named, or gives too few clean pulls.
+
+## What the traces show
+
+- **The front arm waits.** Where both arms can be seen, the front arm is still stretched forward when the other hand finishes, within about 7 degrees of straight ahead. That is catch-up timing.
+- **Depth is much like the ideal model's.** With the hand under the shoulder the wrists pass from 4 cm shallower to 8 cm deeper if the picture is scaled by arm length, and from 9 cm shallower to 5 cm deeper if it is scaled by the trunk. The choice of scale matters as much as the difference between swimmers.
+- **The elbow can be read only roughly.** Against 48 frames judged by eye, the tracker is off by 8 degrees on average. It gives the angle seen in the picture, not the true bend.
+
+**Not measurable from the side:** the sideways path of the hand, the direction of the palm, the true bend of the elbow, body roll, and left against right arm. In the model these come from the ideal.
 
 All of these are approximations from broadcast video, not laboratory measurements.
-
-## What comes next
-
-- A hand check of 30 traced frames, to find where the joints are wrong.
-- If needed, training on a few hundred hand-corrected real frames, with some swimmers kept aside for testing. It will be used only if it beats the standard model.
-- Rebuilding each swimmer from their own traces, with "not measured" wherever a clip does not show something.
