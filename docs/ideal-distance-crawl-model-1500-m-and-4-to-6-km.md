@@ -148,7 +148,7 @@ Hand speed about 1.8 m/s in the glide, 2.1 in the pull and 2.6 in the push (Koga
 - **6-beat for the start, the last 100–200 m of a 1500, and the last 200–400 m of a 4–6 km.**
 - **Amplitude** about 40–50 cm foot spread; small beats in the 6-beat narrower.
 
-**Kick depth (measured).** McCabe (2008) measured the centre of the foot (midpoint of ankle and big toe): distance swimmers kicked about 0.36 m deep at 400 m pace and 0.39 m at sprint pace; sprinters 0.30 and 0.41 m. The 3D model's 2-beat is set to about 0.35 m. Ankle: more plantar flexion goes with faster kicking (McCullough et al. 2009, r = 0.51; elite men, kick distance r = 0.64), but no published flutter-kick ankle angle was found; the model points the foot 66–79°.
+**Kick depth (measured).** McCabe (2008) measured the centre of the foot (midpoint of ankle and big toe): distance swimmers kicked about 0.36 m deep at 400 m pace and 0.39 m at sprint pace; sprinters 0.30 and 0.41 m. The 3D model's 2-beat reaches about 0.38 m. Ankle: more plantar flexion goes with faster kicking (McCullough et al. 2009, r = 0.51; elite men, kick distance r = 0.64), but no published flutter-kick ankle angle was found; the model points the foot 66–79°.
 
 ## 8. Breathing
 

@@ -69,7 +69,7 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Moment | Value | Source | Tag |
 |---|---|---|---|
 | End of entry | **40° down from the line of the body**, arm straight, hand below elbow and elbow below shoulder | Havriluk, APF pp.79, 112; Swimming Without Pain p.71 | opinion |
-| End of entry, drawn | about 20° (read off his figure) | Havriluk, APF Fig 4-3 | our reading |
+| End of entry, drawn | about 20° (read off five book figures and the pictures in his app); the 3D model follows these | Havriluk, APF Figs 4-3, 5-2, 5-3, 17-2; MONA app | our reading |
 | Entry and reach | hand enters fingertips first at a slight downward angle; elbow above wrist | Newsome & Young, Swim Smooth ch.12 | opinion |
 | Reach | forward just under the surface until the other arm has finished | Maglischo 1993, reprint text PDF pp.24, 57 | opinion |
 | Reach | steep and deep, the hand well below the head | Laughlin, Triathlon Swimming Made Easy | opinion |
@@ -109,17 +109,19 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 
 **Straight or S-shaped?** The S-pull is no longer the usual advice. Reviews and flow studies favour a mostly straight-back pull with a slight natural curve and no extra sculling (van Houwelingen 2017; von Loebbecke & Mittal 2012). The Nakashima simulation is the exception: it chose an S at a slower stroke rate, and it is the only search for the most *efficient* stroke that we found.
 
-**MOST EFFICIENT STROKE on the model page: the measured arm.** No study has compared whole strokes and found one most efficient arm path in real swimmers. The model therefore uses what skilled swimmers were measured doing: elbow 152° at the catch, about 105° under the shoulder, smallest about 100°, about 140° at the end of the push. McCabe and Suito agree here. Suito's 134° is the *average* from the catch to the shoulder, not the angle under the shoulder; the model averages 134° over the same part. The hand goes in front of the shoulder, in under the body, then out to the thigh. The palm faces back and the fingers are slightly open in the water.
+**MOST EFFICIENT STROKE on the model page: the measured arm.** No study has compared whole strokes and found one most efficient arm path in real swimmers. The model therefore uses what skilled swimmers were measured doing: elbow 152° at the catch, about 105° under the shoulder, smallest about 100°, about 140° at the end of the push. McCabe and Suito agree here. Suito's 134° is the *average* from the catch to the shoulder, not the angle under the shoulder; the model averages 137° over the same part. The hand goes in front of the shoulder, in under the body, then out to the thigh. The palm faces back and the fingers are slightly open in the water.
 
 | Checked against | Measured | Model |
 |---|---|---|
 | Catch, % of the cycle (Seifert 2004, 14 elite men, 1500 m pace) | 34 ± 6 | about 34 |
 | Hand under the shoulder, % of the cycle (same) | about 55 | about 56 |
-| Average elbow, catch to shoulder (Suito 2017) | 133.5 ± 6.0° | 134° |
-| High-elbow index (Suito 2017) | 17.7 ± 13.6° | 11° |
-| Deepest fingertip | 66 cm (McCabe 2008), 79 cm (Payton 1999) | 77 cm |
+| Average elbow, catch to shoulder (Suito 2017) | 133.5 ± 6.0° | 137° |
+| High-elbow index (Suito 2017, men sprinting; lower = elbow held higher) | 17.7 ± 13.6° | -15° (elbow held higher than theirs) |
+| Deepest fingertip | 66 cm (McCabe 2008), 79 cm (Payton 1999) | 67 cm |
+| Deepest wrist | 51–52 cm (McCabe 2008), 54–57 cm (Figueiredo 2011) | 53 cm |
+| Deepest elbow | 30–33 cm (McCabe 2008), 33–36 cm (Figueiredo 2011) | 36 cm |
 
-The model's shoulder sits lower than McCabe's swimmers', so its hand and elbow both run about 15–18 cm deeper than theirs after scaling for height.
+On 22 December 2026 the body of every model was raised by about 6 cm, because the elbow, wrist and fingertips had all been deeper than these measurements. Model values are from the version of 22 Dec 2026, 09:10.
 
 **Simulated S-pull on the model page: the computer search, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The paper found it at 1.3 s per stroke and about 1.7 m/s. The model page plays the same arm path at distance pace.
 

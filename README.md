@@ -18,6 +18,9 @@ Written in our own words from the sources listed in each. Short quoted phrases a
 | Ideal distance crawl model, 1500 m and 4 to 6 km | the ideal stroke part by part, with evidence | [PDF](docs/ideal-distance-crawl-model-1500-m-and-4-to-6-km.pdf) · [text](docs/ideal-distance-crawl-model-1500-m-and-4-to-6-km.md) |
 | Distance freestyle good style review | what separates good distance strokes | [PDF](docs/distance-freestyle-good-style-review.pdf) · [text](docs/distance-freestyle-good-style-review.md) |
 | Crawl forces and drag review | propulsion and drag | [PDF](docs/crawl-forces-and-drag-review.pdf) · [text](docs/crawl-forces-and-drag-review.md) |
+| Arm and elbow data, all authors | what each author says about the arm, with page numbers, and what the model does | [PDF](docs/arm-and-elbow-data-all-authors.pdf) · [text](docs/arm-and-elbow-data-all-authors.md) |
+| Ideal stroke, measured data and choices | each setting of the ideal stroke against the measured studies | [PDF](docs/ideal-stroke-measured-data-and-choices.pdf) · [text](docs/ideal-stroke-measured-data-and-choices.md) |
+| Havriluk check | his text, his drawings and his app compared with the model | [PDF](docs/havriluk-check.pdf) · [text](docs/havriluk-check.md) |
 | Arm and hand angle data | measured angles through the stroke | [PDF](docs/arm-and-hand-angle-data.pdf) · [text](docs/arm-and-hand-angle-data.md) |
 | Streamline and catch-up: books and science |  | [PDF](docs/streamline-catch-up-books-and-science.pdf) · [text](docs/streamline-catch-up-books-and-science.md) |
 | Streamline and catch-up from the books |  | [PDF](docs/streamline-and-catch-up-from-the-books.pdf) · [text](docs/streamline-and-catch-up-from-the-books.md) |
