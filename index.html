@@ -72,7 +72,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 22 Dec 2026, 13:10.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 22 Dec 2026, 17:20.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -988,7 +988,7 @@ function buildBody(D,key){const dec=(b,T)=>new T(typeof b==='string'?Uint8Array.
  const mesh=new THREE.SkinnedMesh(g,m);mesh.frustumCulled=false;mesh.updateMorphTargets();mesh.add(bones[0]);const root=new THREE.Group();root.add(mesh);scene.add(root);root.updateMatrixWorld(true);
  mesh.bind(new THREE.Skeleton(bones));root.scale.setScalar(1.72/top);
  const B=n=>bones.find(b=>b.name===n),side=x=>({cl:x+'Collar',arm:x+'Shoulder',fa:x+'Elbow',hand:x+'Wrist',hEnd:x+'Hand',ul:x+'Hip',lg:x+'Knee',ft:x+'Ankle',toe:x+'Foot'});
- RIGS[key]=rigFrom(root,B,{hips:'Pelvis',sp:'Spine1',sp1:'Spine2',sp2:'Spine3',neck:'Neck',head:'Head',R:side('R_'),L:side('L_')},[m]);RIGS[key].mesh=mesh;RIGS[key].face=g.userData.face||null;root.visible=false;}
+ RIGS[key]=rigFrom(root,B,{hips:'Pelvis',sp:'Spine1',sp1:'Spine2',sp2:'Spine3',neck:'Neck',head:'Head',R:side('R_'),L:side('L_')},[m]);RIGS[key].palmTurn=({anny:32,skel:10})[key]||0;RIGS[key].mesh=mesh;RIGS[key].face=g.userData.face||null;root.visible=false;}
 buildBody(SMPL_BODY,'smpl');buildBody(ANNY_BODY,'anny');unzipBody(SKEL_BODY).then(D=>buildBody(D,'skel'));
 function hb(p,s){p=p.clone().normalize();s=s.clone().sub(p.clone().multiplyScalar(s.dot(p))).normalize();return new THREE.Matrix4().makeBasis(p,s,p.clone().cross(s))}
 function setBone(b,pos,p,s){if(pos)b.position.copy(b.parent.worldToLocal(pos.clone()));
@@ -1010,7 +1010,7 @@ function humanApply(o){const simple=st.body==='simple'||!RIGS[st.body];
   const perp=fa.clone().sub(ua.clone().multiplyScalar(fa.dot(ua))),w=Math.min(1,perp.length()/(.3*FA));
   const flex=perp.normalize().multiplyScalar(w).add(n.clone().cross(ua).multiplyScalar(h.k*(1-w)));
   setBone(h.cl,null,sh.clone().sub(wpos(h.cl)),belly(o.roll));
-  setBone(h.arm,sh,ua,flex);setBone(h.fa,E,fa,n);setBone(h.hand,W,fing,n);
+  setBone(h.arm,sh,ua,flex);const pt=(H.palmTurn||0)*D*(s==='R'?-1:1),tn=x=>pt?n.clone().applyAxisAngle(x.clone().normalize(),pt):n;setBone(h.fa,E,fa,tn(fa));setBone(h.hand,W,fing,tn(fing)); // palmTurn: the hand mesh of this body is modelled turned about the finger line
   {const sp=spreadOf(a.u,a.ta);if(RIGS[st.body]&&RIGS[st.body].mesh)RIGS[st.body].mesh.morphTargetInfluences[s==='L'?0:1]=sp;if(h.fingers)for(const f of h.fingers)f.b.quaternion.copy(f.q0).premultiply(new THREE.Quaternion().setFromAxisAngle(f.a,f.ang*sp))} // Hall Sr, Barbosa: together at entry, slightly apart from the catch, together again for the release
   orient(PALM[s],a.W.clone().add(a.fing.clone().multiplyScalar(.055)).add(a.n.clone().multiplyScalar(.016)),a.fing,a.n);
   const hip=P(g.hip),kn=P(g.kn),an=P(g.an),tip=P(g.ft),kc=belly(o.hroll);
