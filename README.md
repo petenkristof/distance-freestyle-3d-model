@@ -6,6 +6,24 @@ An animated 3D model of front crawl for distance swimming (400 m to 1500 m and o
 
 Play, step and orbit the swimmer. Presets for an ideal 1500 m stroke; measured elite 50, 100 and 200 m race models; models of what the major coaching and science books propose (Havriluk, Maglischo, Counsilman, Colwin, Gary Hall Sr hip-driven and shoulder-driven, Taormina, Swim Smooth, Hawke, Rushall) and the measured academic consensus; swim types; and styles traced from elite distance swimmers. Menus for kick, arm timing (IdC), breathing, head position, pull path, body and view.
 
+## Documents and tables
+
+Written in our own words from the sources listed in each. Short quoted phrases are credited to their author. No book pages, figures or photographs are reproduced; read the originals for the full argument.
+
+| Document | What it covers | Open |
+|---|---|---|
+| Freestyle experts compared | the full tables: books, theses, science papers, drag, kick, pull and push, breathing, hand entry, styles | [interactive page](https://petenkristof.github.io/distance-freestyle-3d-model/docs/freestyle-experts-compared.html) · [PDF](docs/freestyle-experts-compared-1920x1200.pdf) |
+| Freestyle kick patterns compared | six-beat, four-beat, two-beat and crossover, source by source | [PDF](docs/freestyle-kick-patterns-compared.pdf) |
+| Distance freestyle technique model | what the research supports, and the numbers behind the animation | [PDF](docs/distance-freestyle-technique-model.pdf) · [text](docs/distance-freestyle-technique-model.md) |
+| Ideal distance crawl model, 1500 m and 4 to 6 km | the ideal stroke part by part, with evidence | [PDF](docs/ideal-distance-crawl-model-1500-m-and-4-to-6-km.pdf) · [text](docs/ideal-distance-crawl-model-1500-m-and-4-to-6-km.md) |
+| Distance freestyle good style review | what separates good distance strokes | [PDF](docs/distance-freestyle-good-style-review.pdf) · [text](docs/distance-freestyle-good-style-review.md) |
+| Crawl forces and drag review | propulsion and drag | [PDF](docs/crawl-forces-and-drag-review.pdf) · [text](docs/crawl-forces-and-drag-review.md) |
+| Arm and hand angle data | measured angles through the stroke | [PDF](docs/arm-and-hand-angle-data.pdf) · [text](docs/arm-and-hand-angle-data.md) |
+| Streamline and catch-up: books and science |  | [PDF](docs/streamline-catch-up-books-and-science.pdf) · [text](docs/streamline-catch-up-books-and-science.md) |
+| Streamline and catch-up from the books |  | [PDF](docs/streamline-and-catch-up-from-the-books.pdf) · [text](docs/streamline-and-catch-up-from-the-books.md) |
+| Rushall's view of ideal freestyle | short summary | [PDF](docs/rushalls-view-of-ideal-freestyle.pdf) · [text](docs/rushalls-view-of-ideal-freestyle.md) |
+| Swimming science theses, open sources | where to read them free | [PDF](docs/swimming-science-theses-open-sources.pdf) · [text](docs/swimming-science-theses-open-sources.md) |
+
 ## Sources and limits
 
 - Every claim cites its source (book and page, paper, thesis or race clip). Quotes are kept short. The books and papers themselves are not included; the reference tables link only to free copies online and DOIs.
