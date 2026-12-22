@@ -91,6 +91,19 @@ Our target is 1.22 m/s for 1500 m and about 1.13 m/s for 4–6 km. That is slowe
 | Hand force rose by 18 N once the hands sank below the shoulders and by 15 N once the elbow started to bend. | Becker & Havriluk 2010, 23 women, **butterfly** | measured |
 | Shoulder pinching took up about 25% of the stroke. It was less common in swimming conditions where the arm was raised less at entry (r = 0.78). | Yanai & Hay 2000, 11 men | measured |
 
+**The simulated most efficient pull, moment by moment.** Read off Fig. 14 of Nakashima et al. 2012 (side view and view from below), so allow about 10°. Time is counted from hand entry. The model page shows it as "MOST EFFICIENT STROKE".
+
+| Part of the cycle | Whole arm below horizontal | Elbow | Hand | Average in swimmers (model) |
+|---|---|---|---|---|
+| 8 % | about 2° | nearly straight | in front of the head | about 6°, elbow 165° |
+| 34 %, catch | about 41° | about 129° | in line with the head | about 31°, elbow 152° |
+| 42 % | about 70° | about 117° | slightly across the midline | about 45°, elbow 135° |
+| 50 % | about 106° | about 114° | back under the shoulder | under the shoulder at 56 %, elbow 100° |
+| 58 % | about 150° | about 127° | outside the hip | smallest elbow angle, 97° |
+| 66 % | about 169° | about 163° | at the thigh | still pushing |
+
+The search could change only the arm under water, at three moments. The recovery and kick were fixed, so it says nothing certain about the best entry.
+
 **What this does and does not settle**
 - Between 0° and about 30° the arm mostly pushes water down, so little of its force drives the swimmer forward. The useful range starts at about 45–50°.
 - **No study we found measured the best entry angle** by comparing swimmers entering at, say, 10°, 20° and 40°. The 40° figure is Havriluk's recommendation.
