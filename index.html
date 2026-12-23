@@ -53,7 +53,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
  <details class="menu"><summary>Authors <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">The model each book proposes, and the measured academic average. Each note says what the author states and what is filled in.</span><span id="authors" class="row"></span></div></div></details>
  <details class="menu"><summary>Swim Types <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">Paul Newsome's six Swim Types (Swim Smooth). Each note below says which numbers come from the book.</span><span id="types" class="row"></span></div></div></details>
  <details class="menu"><summary>Swimmers <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">Measured in our race clips. Each note says what was measured and what was not.</span><span id="swimmers" class="row"></span></div><div class="row"><span class="t">From Brent Rushall's frame-by-frame analyses (How Champions Do It), races of 400 m and up: kick and rate as he gives them.</span><span id="rushall" class="row"></span></div></div></details>
- <details class="menu"><summary>View <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">View</span><span id="views" class="row"></span></div><div class="row"><span class="t">Joints (Side and Head-on views)</span><span class="row"><button id="jlm">Joint lines</button><button id="angm">Angles while moving</button><button id="axm">Body roll axis</button></span></div>
+ <details class="menu"><summary>View <span class="cur"></span></summary><div class="pan"><div class="row"><span class="t">View</span><span id="views" class="row"></span></div><div class="row"><span class="t">Joints (Side and Head-on views)</span><span class="row"><button id="jlm">Joint lines</button><button id="angm">Angles while moving</button><button id="axm">Body roll axis</button><button id="lgm" title="Leg views: orange = path of the right foot, blue = left foot, yellow bar = leg kicking down, pink bar = leg crossing over">Leg lines</button></span></div>
   <div class="row"><span class="t">Hand path trace (right hand)</span><span id="trails" class="row"></span></div>
   <div class="row"><span class="t">Water surface</span><label style="font-size:14px"><input type="checkbox" id="wavechk" checked> bow wave, head-side trough and waterline</label></div>
   <div class="row"><span class="t">Body planes through the middle of the swimmer (they keep the direction of travel; the body rolls against them)</span><span style="display:flex;gap:14px;flex-wrap:wrap;font-size:14px"><label><input type="checkbox" class="planechk" data-i="0"> <span style="color:#ff6b6b">midline (x–y)</span></label><label><input type="checkbox" class="planechk" data-i="1"> <span style="color:#5fd068">horizontal (x–z)</span></label><label><input type="checkbox" class="planechk" data-i="2"> <span style="color:#5aa9ff">cross-section (y–z)</span></label></span></div></div></details>
@@ -72,12 +72,12 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 23 Dec 2026, 00:03.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 23 Dec 2026, 00:08.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
  <div class="tag" id="tag"></div>
- <div class="hudB"><small id="angnote"></small><div><button data-dt="-0.5">◀ 0.5 s</button><button data-dt="-0.25">◀ 0.25 s</button><button data-dt="-0.02">◀ 20 ms</button><button id="play2">Pause</button><button data-dt="0.02">20 ms ▶</button><button data-dt="0.25">0.25 s ▶</button><button data-dt="0.5">0.5 s ▶</button><small id="tclock"></small></div><div><button id="jlb">Joint lines: on</button><button id="angb">Angles: on</button><button id="axb">Roll axis: on</button></div></div>
+ <div class="hudB"><small id="angnote"></small><div><button data-dt="-0.5">◀ 0.5 s</button><button data-dt="-0.25">◀ 0.25 s</button><button data-dt="-0.02">◀ 20 ms</button><button id="play2">Pause</button><button data-dt="0.02">20 ms ▶</button><button data-dt="0.25">0.25 s ▶</button><button data-dt="0.5">0.5 s ▶</button><small id="tclock"></small></div><div><button id="jlb">Joint lines: on</button><button id="angb">Angles: on</button><button id="axb">Roll axis: on</button><button id="lgb" title="Orange = path of the right foot, blue = left foot, yellow bar = leg kicking down, pink bar = leg crossing over">Leg lines: on</button></div></div>
 </div>
 <div class="read" id="read"></div>
 <div class="kbox"><b id="kname"></b> <span id="know"></span><canvas id="kstrip" width="1400" height="150"></canvas><div id="kwho"></div></div>
@@ -1193,7 +1193,7 @@ for(const b of document.querySelectorAll('.hudB button[data-dt]'))b.onclick=()=>
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepBy((e.key==='ArrowLeft'?-1:1)*(e.altKey?.5:e.shiftKey?.25:.02))}
  else if(e.key===' '){e.preventDefault();st.play=!st.play;sync()}});
-st.ang=true;st.jl=true;st.ax=true;for(const [b,k] of [['angb','ang'],['angm','ang'],['jlb','jl'],['jlm','jl'],['axb','ax'],['axm','ax']])$(b).onclick=()=>{st[k]=!st[k];sync()};
+st.ang=true;st.jl=true;st.ax=true;st.lg=true;for(const [b,k] of [['angb','ang'],['angm','ang'],['jlb','jl'],['jlm','jl'],['axb','ax'],['axm','ax'],['lgb','lg'],['lgm','lg']])$(b).onclick=()=>{st[k]=!st[k];sync()};
 // ---------- body roll axis: long axis (hip centre to shoulder centre) in every view; head-on: shoulder and hip lines against the water surface ----------
 // measured elite roll per side (academic notes): shoulders 43-60 deg; hips 22-28 deg by 3-D video, 45-54 deg by body-worn sensors (Payton & Sanders, McCabe, Barden & Barber 2022)
 let rollPk={k:''};
@@ -1258,7 +1258,7 @@ function sync(){
   for(const b of $(id).children)b.classList.toggle('on',String(st[key])===b.dataset.v);
  $('asym').checked=st.asym;$('sr').value=st.sr;$('sl').value=st.sl;$('idc').value=st.idc;
  $('srv').textContent=st.sr+' /min';$('slv').textContent=st.sl.toFixed(2)+' m';$('idcv').textContent=(st.idc>0?'+':'')+st.idc+' %';
- $('play').textContent=st.play?'Pause':'Play';$('play2').textContent=st.play?'Pause':'Play';$('angb').textContent='Angles: '+(st.ang?'on':'off');$('jlb').textContent='Joint lines: '+(st.jl?'on':'off');$('jlm').classList.toggle('on',st.jl);$('angm').classList.toggle('on',st.ang);$('axm').classList.toggle('on',st.ax);$('axb').textContent='Roll axis: '+(st.ax?'on':'off');updMenus();
+ $('play').textContent=st.play?'Pause':'Play';$('play2').textContent=st.play?'Pause':'Play';$('angb').textContent='Angles: '+(st.ang?'on':'off');$('jlb').textContent='Joint lines: '+(st.jl?'on':'off');$('jlm').classList.toggle('on',st.jl);$('angm').classList.toggle('on',st.ang);$('axm').classList.toggle('on',st.ax);$('axb').textContent='Roll axis: '+(st.ax?'on':'off');$('lgm').classList.toggle('on',st.lg);$('lgb').textContent='Leg lines: '+(st.lg?'on':'off');updMenus();
 }
 const CUES={entry:['Entry','Fingertips first, in front of the shoulder'],reach:['Reach','Elbow almost straight (about 170°); palm down; extend while the other arm pushes'],
  catch:['Catch','First backward hand movement at about 36 % of the cycle; elbow 152°, hand slightly outside the shoulder, 40–60 cm deep; light pressure'],pull:['Pull','Forearm near vertical at the deepest point; elbow about 105° with the hand under the shoulder; force builds'],
@@ -1295,7 +1295,7 @@ function kickStrip(o){const kk=KICKS.find(k=>k.id===st.kick),KE=kickEv(kk),w=ks.
 const footT={},legHi={};for(const [s,c] of [['R',0xff7a59],['L',0x4fc3f7]]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(201*3),3));footT[s]=new THREE.Line(g,new THREE.LineBasicMaterial({color:c}));footT[s].frustumCulled=false;body.add(footT[s]);
  legHi[s]=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,8),new THREE.MeshBasicMaterial({color:0xffd21f,depthTest:false,transparent:true}));m.renderOrder=9;m.visible=false;body.add(m);return m})}
 let footK='';
-function legMarks(o){const on=st.view[0]==='l';for(const s of['R','L']){footT[s].visible=on;for(const m of legHi[s])m.visible=false;if(!on)continue;
+function legMarks(o){const lv=st.view[0]==='l',on=lv&&st.lg;$('lgb').style.display=lv?'':'none';for(const s of['R','L']){footT[s].visible=on;for(const m of legHi[s])m.visible=false;if(!on)continue;
   const g=o['leg'+s],col=g.C>.25?0xff6bd0:g.Dn>.25?0xffd21f:0;if(col)[[g.kn,g.an],[g.an,g.ft]].forEach(([a,b],i)=>{const m=legHi[s][i],d=b.clone().sub(a);m.visible=true;m.material.color.setHex(col);m.position.copy(a).add(b).multiplyScalar(.5);m.scale.y=d.length();m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())})}
  if(!on)return;const k=[st.kick,st.br,st.idc,st.preset,JSON.stringify(st.sty)].join();if(k===footK)return;footK=k;
  for(let i=0;i<=200;i++){const q=pose(i/200);for(const s of['R','L']){const f=q['leg'+s].ft;footT[s].geometry.attributes.position.setXYZ(i,f.x,f.y,f.z)}}for(const s of['R','L'])footT[s].geometry.attributes.position.needsUpdate=true}
