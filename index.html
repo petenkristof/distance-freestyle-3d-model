@@ -72,7 +72,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 23 Dec 2026, 00:08.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 23 Dec 2026, 00:14.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -697,14 +697,14 @@ function bside(){return st.br==='r2'?1:st.br==='l2'?-1:0}
 function asym(){return st.asym&&!isHav()?bside()*.02:0}
 // kick events, mirrored for left-side breathing in the 3+1, left-entry beats shifted by the asymmetry
 let LEGUP=0,ENT=0,EDY=null,legKey='',legBusy=false;
-// height of the fingertip from 13 % before the entry to the catch: only level or downward; it keeps sinking slowly after the entry unless a hold was measured in the swimmer's clips
-const E0=.13,ES=.005;
+// height of the fingertip from 22 % before the entry to the catch: only level or downward; it keeps sinking slowly after the entry unless a hold was measured in the swimmer's clips
+const E0=.22,ES=.005;
 function entryFix(){EDY=null;if(isHav())return; // Havriluk: drawn from his own pictures, smooth as it is
- const add={R:null,L:null};for(let pass=0;pass<3;pass++){const out={};
+ const add={R:null,L:null};for(let pass=0;pass<6;pass++){const out={};
  for(const [s,off] of [['R',0],['L',.5+lagL()]]){const A=armKeys(holdOf(s),hangOf(s)).A,n=Math.round((E0+Math.max(.2,A))/ES),y=[],z=[],gx=[],q=[],sl=hangOf(s)>0?0:(PULLS[st.pull]||{}).tt?.6:.25;
-  for(let i=0;i<=n;i++){const o=pose(2+off-E0+i*ES)[s];y.push(o.W.y+o.fing.y*HAND*.6);z.push(o.W.z+o.fing.z*HAND*.6);gx.push(Math.max(0,Math.min(1,(o.tip.x-o.sh.x-.15)/.35)))}
+  for(let i=0;i<=n;i++){const o=pose(2+off-E0+i*ES)[s];y.push(o.W.y+o.fing.y*HAND*.6);z.push(o.W.z+o.fing.z*HAND*.6);gx.push(Math.max(0,Math.min(1,(Math.hypot(o.tip.x-o.sh.x,o.tip.z-o.sh.z)-.12)/.2)))}
   let i0=0;while(i0<n&&y[i0+1]>y[i0])i0++; // a high arm is still rising here: start at its top
-  if(y[i0]<.2)i0=0;
+  if(y[i0]<.2&&i0*ES>.1)i0=0;
   for(let i=0;i<=n;i++)q.push(i<=i0?y[i]:Math.min(y[i],q[i-1]-(i*ES>E0?sl:.1)*ES));
   const v=q.map((_,i)=>{if(i<2||i>n-2)return 0;let a=0,w=0;const sg=2.2+3.3*Math.max(0,Math.min(1,(i*ES-E0)/.03));for(let k=-16;k<=16;k++){const j=Math.max(0,Math.min(n,i+k)),g=Math.exp(-k*k/2/sg/sg);a+=g*q[j];w+=g}return (a/w-y[i])*gx[i]*Math.min(1,i/8,(n-i)/16)});
   // sideways: one even curve through the entry instead of a small hook
@@ -781,8 +781,8 @@ function pose(T){
    const uw=(ta>tEr?1:sm((tEx-ta)/.05))*(1-air);E.lerp(a.multiplyScalar(1/ws),uw);tip.lerp(b.multiplyScalar(1/ws),uw);n.lerp(c.normalize(),uw).normalize();E=sh.clone().add(E.clone().sub(sh).setLength(UA));}
   {const f=tip.clone().sub(E);tip.copy(E).add(f.setLength(L2));}
   if(ENT&&!Y.hav){const te=Math.min(ta,1-ta)/.12;if(te<1){const dq=-ENT*(1-te*te)*(1-te*te),q=new THREE.Quaternion().setFromAxisAngle(V(0,0,1),dq);for(const v of[E,tip])v.sub(sh).applyQuaternion(q).add(sh)}} // the whole arm turns a little about the shoulder so the fingertips meet the water at t = 0
-  if(EDY){const v=EDY[s],u=((ta>.6?ta-1:ta)+E0)/ES,i=Math.floor(u);if(i>=0&&i<v.length-1){const dy=v[i]+(v[i+1]-v[i])*(u-i),dv=tip.clone().sub(sh),rr=Math.hypot(dv.x,dv.y);
-   if(Math.abs(dy)>1e-5&&dv.x>.05){const dq=Math.asin(Math.max(-1,Math.min(1,(dv.y+dy)/rr)))-Math.atan2(dv.y,dv.x),q=new THREE.Quaternion().setFromAxisAngle(V(0,0,1),dq);for(const w of[E,tip])w.sub(sh).applyQuaternion(q).add(sh)}
+  if(EDY){const v=EDY[s],u=((ta>.6?ta-1:ta)+E0)/ES,i=Math.floor(u);if(i>=0&&i<v.length-1){const dy=v[i]+(v[i+1]-v[i])*(u-i),dv=tip.clone().sub(sh),hh=Math.hypot(dv.x,dv.z),rr=dv.length();
+   if(Math.abs(dy)>1e-5&&hh>.05){const dq=Math.asin(Math.max(-1,Math.min(1,(dv.y+dy)/rr)))-Math.atan2(dv.y,hh),q=new THREE.Quaternion().setFromAxisAngle(V(-dv.z/hh,0,dv.x/hh),dq);for(const w of[E,tip])w.sub(sh).applyQuaternion(q).add(sh)}
    const dz=v.z[i]+(v.z[i+1]-v.z[i])*(u-i),e=tip.clone().sub(sh),rz=Math.hypot(e.x,e.z);
    if(Math.abs(dz)>1e-5&&e.x>.05){const f=Math.atan2(e.z,e.x)-Math.asin(Math.max(-1,Math.min(1,(e.z+dz)/rz))),q=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),f);for(const w of[E,tip])w.sub(sh).applyQuaternion(q).add(sh)}}}
   const fd=tip.clone().sub(E).normalize(),W=E.clone().add(fd.clone().multiplyScalar(FA));
@@ -984,7 +984,7 @@ const PLANES=new THREE.Group();body.add(PLANES);
 }
 const ghost=new THREE.Line(ghGeo,new THREE.LineBasicMaterial({color:0xbfc7cf,transparent:true,opacity:.55}));body.add(ghost);ghost.visible=false;let ghKey='';
 function updGhost(){const on=(st.pull!=='ideal'||!!st.sty)&&st.trail==='body';ghost.visible=on;if(!on)return;const key=[st.idc,st.br,st.kick,st.asym].join();if(key===ghKey)return;ghKey=key;
- const keep=st.pull,ks=st.sty;st.pull='ideal';st.sty=null;const a=ghGeo.attributes.position;for(let i=0;i<=200;i++){const oo=pose(i/200),w=oo.R.W.clone().add(oo.R.fing.clone().multiplyScalar(HAND*.6));a.setXYZ(i,w.x,w.y,w.z)}st.pull=keep;st.sty=ks;a.needsUpdate=true}
+ const keep=st.pull,ks=st.sty,kf=[LEGUP,ENT,EDY,legKey];st.pull='ideal';st.sty=null;legFit();const a=ghGeo.attributes.position;for(let i=0;i<=200;i++){const oo=pose(i/200),w=oo.R.W.clone().add(oo.R.fing.clone().multiplyScalar(HAND*.6));a.setXYZ(i,w.x,w.y,w.z)}st.pull=keep;st.sty=ks;[LEGUP,ENT,EDY,legKey]=kf;a.needsUpdate=true}
 
 function orient(m,pos,fing,n){const x=fing.clone().cross(n).normalize();const mt=new THREE.Matrix4().makeBasis(x,fing,n);m.quaternion.setFromRotationMatrix(mt);m.position.copy(pos)}
 
