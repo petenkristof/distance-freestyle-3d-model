@@ -72,7 +72,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 22 Dec 2026, 23:59.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 23 Dec 2026, 00:03.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -701,10 +701,12 @@ let LEGUP=0,ENT=0,EDY=null,legKey='',legBusy=false;
 const E0=.13,ES=.005;
 function entryFix(){EDY=null;if(isHav())return; // Havriluk: drawn from his own pictures, smooth as it is
  const add={R:null,L:null};for(let pass=0;pass<3;pass++){const out={};
- for(const [s,off] of [['R',0],['L',.5+lagL()]]){const A=armKeys(holdOf(s),hangOf(s)).A,n=Math.round((E0+Math.max(.2,A))/ES),y=[],z=[],q=[],sl=hangOf(s)>0?0:(PULLS[st.pull]||{}).tt?.6:.25;
-  for(let i=0;i<=n;i++){const o=pose(2+off-E0+i*ES)[s];y.push(o.W.y+o.fing.y*HAND*.6);z.push(o.W.z+o.fing.z*HAND*.6)}
-  for(let i=0;i<=n;i++)q.push(i?Math.min(y[i],q[i-1]-(i*ES>E0?sl:.1)*ES):y[0]);
-  const v=q.map((_,i)=>{if(i<2||i>n-2)return 0;let a=0,w=0;for(let k=-5;k<=5;k++){const j=Math.max(0,Math.min(n,i+k)),g=Math.exp(-k*k/10);a+=g*(q[j]-y[j]);w+=g}return a/w*Math.min(1,i/8)});
+ for(const [s,off] of [['R',0],['L',.5+lagL()]]){const A=armKeys(holdOf(s),hangOf(s)).A,n=Math.round((E0+Math.max(.2,A))/ES),y=[],z=[],gx=[],q=[],sl=hangOf(s)>0?0:(PULLS[st.pull]||{}).tt?.6:.25;
+  for(let i=0;i<=n;i++){const o=pose(2+off-E0+i*ES)[s];y.push(o.W.y+o.fing.y*HAND*.6);z.push(o.W.z+o.fing.z*HAND*.6);gx.push(Math.max(0,Math.min(1,(o.tip.x-o.sh.x-.15)/.35)))}
+  let i0=0;while(i0<n&&y[i0+1]>y[i0])i0++; // a high arm is still rising here: start at its top
+  if(y[i0]<.2)i0=0;
+  for(let i=0;i<=n;i++)q.push(i<=i0?y[i]:Math.min(y[i],q[i-1]-(i*ES>E0?sl:.1)*ES));
+  const v=q.map((_,i)=>{if(i<2||i>n-2)return 0;let a=0,w=0;const sg=2.2+3.3*Math.max(0,Math.min(1,(i*ES-E0)/.03));for(let k=-16;k<=16;k++){const j=Math.max(0,Math.min(n,i+k)),g=Math.exp(-k*k/2/sg/sg);a+=g*q[j];w+=g}return (a/w-y[i])*gx[i]*Math.min(1,i/8,(n-i)/16)});
   // sideways: one even curve through the entry instead of a small hook
   const vz=z.map((_,i)=>{const u=i*ES-E0,g0=u<=-.05||u>=.17?0:Math.sin(Math.PI*(u+.05)/.22);if(g0<=0)return 0;let a=0,w=0;for(let k=-16;k<=16;k++){const j=Math.max(0,Math.min(n,i+k)),g=Math.exp(-k*k/72);a+=g*z[j];w+=g}return (a/w-z[i])*Math.min(1,g0*1.6)});
   out[s]=add[s]?v.map((x,i)=>x+add[s][i]):v;out[s].z=add[s]?vz.map((x,i)=>add[s].z[i]+(pass<2?x:0)):vz}
@@ -790,7 +792,7 @@ function pose(T){
    if(ws>0){const nn=n.clone().sub(fd.clone().multiplyScalar(n.dot(fd))).normalize();n.lerp(nn,ws).normalize();}}
   {const wd=(st.sty||STY0).wrist;if(wd>0){const t8=kt('stretch'),tC=kt('catch'),g=ta<t8?0:ta<tC?Math.sin(Math.PI*(ta-t8)/(tC-t8)):0;if(g>0)n.lerp(V(.75,-.66,0),wd*g).normalize();}} // Overglider: wrist dropped, palm forward in the glide
   let fing=fd.clone().sub(n.clone().multiplyScalar(fd.dot(n)));fing.normalize();
-  o[s]={sh,E,W,n,fing,ta};
+  o[s]={sh,E,W,n,fing,ta,tip};
   const ua=sh.clone().sub(E).normalize(),fa=W.clone().sub(E).normalize();
   o[s].elbow=Math.acos(Math.max(-1,Math.min(1,ua.dot(fa))))/D;
   o[s].fromVert=Math.acos(Math.max(-1,Math.min(1,fa.dot(V(0,-1,0)))))/D;
