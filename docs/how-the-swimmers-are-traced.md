@@ -26,7 +26,7 @@ This is a small sample marked by one eye, so treat it as a guide. Left and right
 
 ## Tuning issues
 
-1. **Training on computer-made swimmers made it worse.** We trained RTMPose medium on [SwimXYZ](https://g-fiche.github.io/research-pages/swimxyz/) crawl pictures. It improved a lot on that kind of picture and got worse on real water, bubbles and broadcast blur. We do not use it.
+1. **Training on computer-made swimmers made it worse.** See the next section. The trained version is not used.
 2. **Swimmers lie flat; the model expects people standing up.** Turning each picture so the swimmer's head points up raised the largest model from 82 % to 88 % with no training. The angle is worked out for every frame from the hips and shoulders.
 3. **The elbow is the weakest arm joint** (78 %). Bubbles and the body hide it in mid-pull, and it is the joint that matters most for the pull shape.
 4. **Left and right get swapped.** From the side, both ankles or both wrists can land on the same visible limb. Kick beats are therefore counted by hand, not by the tracker.
@@ -36,11 +36,47 @@ This is a small sample marked by one eye, so treat it as a guide. Left and right
 8. **The tracer slowed down the longer it stayed open**, from about 8 to 25 minutes for clips of similar length. Starting it fresh for each clip avoids this.
 9. **Elbow flicker.** Early models had an elbow that moved back, then forward, then back again in mid-pull. That was our own path fitting, not the swimmers. Every style is now tested for it.
 
+## The trained version, and why it is not used
+
+*Added 24 December 2026.*
+
+RTMPose medium was trained further on crawl pictures from [SwimXYZ](https://arxiv.org/abs/2310.04360) (Fiche et al., 2023), a set of computer-made swimmers.
+
+| Test (joints within 5 % of the swimmer's length) | Before training | After training |
+|---|---|---|
+| New computer-made pictures, wrists | 38 % | 89 % |
+| Real film, all joints | 81 % | 68 % |
+| Real film, knees | 81 % | 38 % |
+
+In a blind test on 98 clear pictures from real film, the trained version was judged good in 8. RTMPose-x as released was judged good in 72. RTMPose-x is also a larger model, so the fair same-size comparison is the 81 % against 68 % above.
+
+**Likely reasons.** These come from looking at the pictures and the training set. They were not tested one by one.
+
+- **Bubbles and foam.** In the training pictures they are drawn effects. In real water a cloud of air hides the hand after the entry and the feet during the kick, and its edge can look like a limb.
+- **One way of swimming.** All the computer-made crawl comes from one animation. Real swimmers differ in reach, elbow, roll and kick.
+- **Few bodies.** The training set had only four body types. Its makers name the lack of variety in swimmers and pools as a limit.
+- **Real film.** Blur, low light, reflections under the surface, lane ropes and captions. Drawn bubbles, blur and poor picture quality were added in training, but that was not enough.
+- **Hidden arms.** The computer knows where a hidden arm is, so the model learned to draw one even where nothing can be seen.
+
+The next step would be real frames with the joints marked by hand, tested on swimmers the model has not seen.
+
+## What was tuned by eye
+
+The tracking model never learned from pictures judged by eye. The step after it did: the rule that chooses which of the found arms are real.
+
+1. Every clip is traced twice, once as it is and once mirrored.
+2. From all arms found, the program keeps the pair that fits how crawl arms work together: catch-up, opposition or superposition. An arm that cannot be seen is left out, not guessed.
+3. The arms are joined into strokes. The hand angle around the shoulder may only grow, from in front to behind.
+4. Strokes with gaps, jumps or impossible arm lengths are dropped.
+5. For every 10 degrees of hand angle, the median of all clean strokes gives the hand and elbow path.
+
+The rule in step 2 was tuned on 136 pictures judged by eye. On 74 new pictures it was right in 81 %, against 58 % for a single plain pass (95 % ranges 73 to 89 and 47 to 69; one judge). That test used eight passes over each picture; two passes later gave the same answer in 94 % of the judged pictures, so two are used.
+
 ## Which swimmer styles are really traced
 
-*Updated 22 December 2026.*
+*Updated 24 December 2026.*
 
-The clips were run through the tracker twice, once as they are and once mirrored, and single frames were joined into full strokes. That gave 853 strokes in 32,427 frames. A swimmer is used only with at least three clean pulls and with a shot that supports the name: a cap, a name graphic, a national suit, or a caption with nothing in the picture against it.
+The clips were run through the tracker twice, once as they are and once mirrored, and single frames were joined into full strokes. On 22 December that gave 853 strokes in 32,427 frames; Wiffen, Wellbrock and Horn were added later. A swimmer is used only with at least three clean pulls and with a shot that supports the name: a cap, a name graphic, a national suit, or a caption with nothing in the picture against it.
 
 | Swimmer | Race or film | Clean pulls |
 |---|---|---|
@@ -55,6 +91,10 @@ The clips were run through the tracker twice, once as they are and once mirrored
 | Ariarne Titmus | 800 m, Birmingham 2022 | 3, weak |
 | Mel Benson, Shelley Taylor-Smith, Dan Smith, Rada Owen, Nathan Adrian | technique films | 43, 27, 18, 10, 7 |
 | Natalie Coughlin | technique film | 3, weak |
+| Daniel Wiffen | 800 m, Paris 2024 | 7 |
+| Florian Wellbrock | easy swimming in a flume | 6 |
+| Tobias Horn, 1.6 m/s | his own flume film, 2012 | 12, near arm only |
+| Tobias Horn, 1.8 m/s | his own flume film, 2012 | 10, near arm only |
 
 **Checked by eye.** For these swimmers the traced arm was drawn over the real frames and looked at: 133 strokes, four moments in each, up to eight strokes per race. Nearly all lie on the arm. Five strokes were thrown out: four of Zhang Lin (a caption hides the hand, or the elbow is marked too high) and one of Dolan (the wrist is marked in the middle of the forearm). The arms of both were worked out again without them.
 
