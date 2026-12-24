@@ -84,7 +84,7 @@ The clips were run through the tracker twice, once as they are and once mirrored
 | Sun Yang | 1500 m, London 2012 | 33 |
 | Gregorio Paltrinieri | 1500 m, Rio 2016 | 24 |
 | Oussama Mellouli | 1500 m, Rome 2009 | 19 |
-| Laure Manaudou | 400 and 800 m, Athens 2004 | 14 |
+| Laure Manaudou | 400 and 800 m, Athens 2004 | 3, near arm, marked by eye with the hand (14 by the tracker before) |
 | Ian Thorpe | 400 m, Athens 2004 | 6 |
 | Tom Dolan | medley, freestyle leg, Sydney 2000 | 4, blurred film |
 | Zhang Lin | 800 m, Rome 2009 | 3, weak |
@@ -97,6 +97,10 @@ The clips were run through the tracker twice, once as they are and once mirrored
 | Tobias Horn, 1.8 m/s | his own flume film, 2012 | 10, near arm only |
 
 **Checked by eye.** For these swimmers the traced arm was drawn over the real frames and looked at: 133 strokes, four moments in each, up to eight strokes per race. Nearly all lie on the arm. Five strokes were thrown out: four of Zhang Lin (a caption hides the hand, or the elbow is marked too high) and one of Dolan (the wrist is marked in the middle of the forearm). The arms of both were worked out again without them.
+
+**Manaudou, corrected 24 December 2026.** The model started her pull about a tenth of a cycle too late. The tracker does not mark the hand, and an automatic timing step had replaced an earlier reading by eye. Shoulder, elbow, wrist and fingertip were marked by eye on three pulls instead. She tips the hand and forearm down at once and does not glide. The clip also shows other swimmers; only the one in the dark long suit with the goggle strap over the cap is used.
+
+**Still assumed.** For Ledecky, Sun, Paltrinieri, Mellouli, Thorpe, Titmus, Zhang, Dolan and the technique films except Wellbrock and Horn, the time from entry to catch rests on an assumed exit at 71 % of the cycle. It has not been read from the entry in the film, so their catch may be some hundredths of a cycle early or late.
 
 Sjöström, Walsh and Huske (Paris 2024) keep an older trace from few pulls that has not been checked in this way.
 
