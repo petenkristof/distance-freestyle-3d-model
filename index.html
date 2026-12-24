@@ -72,7 +72,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 23 Dec 2026, 00:42.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 24 Dec 2026, 05:00.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -671,7 +671,7 @@ function hangOf(s){const H=st.hang;if(!H)return 0;const b=bside();return b===0?(
 // Havriluk's own model, read from the figures of Approaching Perfect Freestyle (Figs 4-1 to 4-4, 5-1 to 5-4) and his text. Four checkpoints a quarter of a
 // cycle apart: arm straight in front (.167 after the hand touches), hand under the shoulder (.417), arm straight at the thigh (.667), elbow straight up over the shoulder (.917). Joint positions measured from the 12 pictures of one cycle in his app (MONA), checked against the figures of his book.
 // t, name, cue, x, depth, z, palm normal, elbow pole (above water: upper-arm direction), elbow deg
-const HAV=[[0.0,"entry","entry",0.399,-0.043,0.253,[-0.55,-0.8,-0.1],[0.27,0.94,0.21],62],[0.0833,"stretch","entry",0.71,0.111,0.209,[-0.45,-0.89,0],[0.09,0.87,0.48],133],[0.1667,"catch","catch",0.759,0.382,0.127,[-0.5,-0.86,0],[0.17,0.33,0.93],167],[0.25,"downsweep","pull",0.561,0.518,0.067,[-0.86,-0.5,-0.1],[0.27,0.17,0.95],121],[0.3333,"hand under the head","pull",0.275,0.663,0.022,[-0.97,-0.2,-0.15],[0.2,-0.15,0.97],107],[0.4167,"hand under the shoulder","pull",0.009,0.645,-0.052,[-1,0,-0.1],[-0.01,-0.4,0.91],89],[0.5,"min elbow","push",-0.245,0.617,-0.032,[-0.99,0.05,0.12],[-0.25,-0.29,0.93],100],[0.5833,"mid-push","push",-0.495,0.515,0.071,[-0.97,0.2,-0.1],[-0.62,0.39,0.67],137],[0.6667,"release","release",-0.742,0.246,0.185,[-0.85,0.3,-0.42],[-0.13,0.5,0.86],165],[0.75,"exit","recovery",-0.739,0.065,0.214,[-0.35,0.2,-0.92],[-0.99,0.03,0.17],162],[0.8333,"early recovery","recovery",-0.489,0.056,0.261,[-0.6,0,-0.8],[-0.62,0.76,0.19],79],[0.9167,"mid-recovery","recovery",0.0,-0.034,0.294,[-0.95,0,-0.3],[0.0,1.0,-0.05],26],[0.958,"late recovery","recovery",0.2,-0.078,0.29,[-0.8,-0.3,-0.35],[0.13,0.99,0.07],42]];
+const HAV=[[0.0,"entry","entry",0.399,-0.043,0.253,[-0.55,-0.8,-0.1],[0.27,0.94,0.21],62],[0.0833,"stretch","entry",0.71,0.111,0.209,[-0.45,-0.89,0],[0.09,0.87,0.48],133],[0.1667,"catch","catch",0.759,0.382,0.127,[-0.5,-0.86,0],[0.17,0.33,0.93],167],[0.25,"downsweep","pull",0.561,0.518,0.067,[-0.86,-0.5,-0.1],[0.27,0.17,0.95],121],[0.3333,"hand under the head","pull",0.275,0.663,0.022,[-0.97,-0.2,-0.15],[0.2,-0.15,0.97],107],[0.4167,"hand under the shoulder","pull",0.009,0.645,-0.052,[-1,0,-0.1],[-0.01,-0.4,0.91],89],[0.5,"min elbow","push",-0.245,0.617,-0.032,[-0.99,0.05,0.12],[-0.25,-0.29,0.93],100],[0.5833,"mid-push","push",-0.495,0.515,0.071,[-0.97,0.2,-0.1],[-0.62,0.39,0.67],137],[0.6667,"release","release",-0.742,0.246,0.185,[-0.3,0.5,-0.81],[-0.13,0.5,0.86],165],[0.75,"exit","recovery",-0.739,0.065,0.214,[-0.35,0.2,-0.92],[-0.99,0.03,0.17],162],[0.8333,"early recovery","recovery",-0.489,0.056,0.261,[-0.6,0,-0.8],[-0.62,0.76,0.19],79],[0.9167,"mid-recovery","recovery",0.0,-0.034,0.294,[-0.95,0,-0.3],[0.0,1.0,-0.05],26],[0.958,"late recovery","recovery",0.2,-0.078,0.29,[-0.8,-0.3,-0.35],[0.13,0.99,0.07],42]];
 const isHav=()=>!!(st.sty&&st.sty.hav&&st.pull==='havriluk');
 function havKeys(){const P=.5+st.idc/100,A=.1667,m=t=>t<=A?t:t<=.6667?A+(t-A)/.5*P:A+P+(t-.6667)/.3333*(1-A-P);
  return {A,P,R:1-A-P,keys:HAV.map(([t,name,cue,x,d,z,n,pole,el])=>({t:m(t),name,cue,el,aoa:null,hold:false,ev:V(el,0,0),p:V(x,SHY-d,z),n:V(...n).normalize(),pole:V(...pole).normalize()}))}}
@@ -823,8 +823,17 @@ function pose(T){
   {const tG=kt('glide'),tC=kt('catch'),ws=ta<=tG?1:ta<tC?1-sm((ta-tG)/(tC-tG)):ta>tLr?sm((ta-tLr)/(1-tLr)):0;
    if(ws>0){const nn=n.clone().sub(fd.clone().multiplyScalar(n.dot(fd))).normalize();n.lerp(nn,ws).normalize();}}
   {const wd=(st.sty||STY0).wrist;if(wd>0){const t8=kt('stretch'),tC=kt('catch'),g=ta<t8?0:ta<tC?Math.sin(Math.PI*(ta-t8)/(tC-t8)):0;if(g>0)n.lerp(V(.75,-.66,0),wd*g).normalize();}} // Overglider: wrist dropped, palm forward in the glide
-  let fing=fd.clone().sub(n.clone().multiplyScalar(fd.dot(n)));fing.normalize();
-  o[s]={sh,E,W,n,fing,ta,tip};
+  // end of the push: the palm keeps facing back (fingers down) until the hand is beside the hip, then turns to the thigh for the exit (Colwin; Costill et al. 1992; seen in slow film of Nathan Adrian)
+  {const tR=kt('release')-((st.sty||STY0).hav?.06:0),w=sm((ta-.42)/.06)*(1-sm((ta-tR)/.03));if(w>0&&n.y>0)n.lerp(V(-1,0,n.z*.4).normalize(),w*sm(n.y/.5)).normalize();} // the palm never tips up while it still pushes
+  let hb=0;{const hv=(st.sty||STY0).hav,tR=kt('release')-(hv?.06:0),tX=hv?tR+.06:Math.max(tEx,tR+.05);if(tR>.5){hb=sm((ta-tR+.16)/.08)*(1-sm((ta-tR+.005)/(tX-tR+.005)));}}
+const fOf=q=>fd.clone().sub(q.clone().multiplyScalar(fd.dot(q))).normalize();let fing=fOf(n);
+  const wl=(v,mx)=>{const an=Math.acos(Math.max(-1,Math.min(1,v.dot(fd))));if(an>mx*D){const k=mx*D/an,si=Math.sin(an);v.copy(fd.clone().multiplyScalar(Math.sin((1-k)*an)/si).add(v.clone().multiplyScalar(Math.sin(k*an)/si))).normalize();}return v}; // a wrist bends only so far
+  wl(fing,180-145*sm((ta-.5)/.1));
+  if(hb>0){const nt=n.clone().lerp(V(-1,.02,n.z*.4).normalize(),.92).normalize(),f1=wl(fOf(nt),50);const an=Math.acos(Math.max(-1,Math.min(1,fing.dot(f1)))),si=Math.sin(an);
+   if(si>1e-3)fing.multiplyScalar(Math.sin((1-hb)*an)/si).add(f1.multiplyScalar(Math.sin(hb*an)/si)).normalize();
+   n.lerp(nt,hb);}
+  {n.sub(fing.clone().multiplyScalar(n.dot(fing))).normalize();} // fingers and palm turn evenly
+  o[s]={sh,E,W,n,fing,ta,tip,hb};
   const ua=sh.clone().sub(E).normalize(),fa=W.clone().sub(E).normalize();
   o[s].elbow=Math.acos(Math.max(-1,Math.min(1,ua.dot(fa))))/D;
   o[s].fromVert=Math.acos(Math.max(-1,Math.min(1,fa.dot(V(0,-1,0)))))/D;
