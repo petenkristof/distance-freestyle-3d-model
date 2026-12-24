@@ -100,7 +100,11 @@ The clips were run through the tracker twice, once as they are and once mirrored
 
 **Manaudou, corrected 24 December 2026.** The model started her pull about a tenth of a cycle too late. The tracker does not mark the hand, and an automatic timing step had replaced an earlier reading by eye. Shoulder, elbow, wrist and fingertip were marked by eye on three pulls instead. She tips the hand and forearm down at once and does not glide. The clip also shows other swimmers; only the one in the dark long suit with the goggle strap over the cap is used.
 
-**Still assumed.** For Ledecky, Sun, Paltrinieri, Mellouli, Thorpe, Titmus, Zhang, Dolan and the technique films except Wellbrock and Horn, the time from entry to catch rests on an assumed exit at 71 % of the cycle. It has not been read from the entry in the film, so their catch may be some hundredths of a cycle early or late.
+**Timing read from the entry, 24 December 2026.** For Ledecky, Sun, Paltrinieri, Dolan, Benson and Taylor-Smith the frame in which the hand enters was read by eye, twice and independently, for two to six strokes each. The hand passes under the shoulder this long after it entered: Dolan and Benson 45 % of a cycle, Ledecky 53 %, Taylor-Smith 54 %, Paltrinieri 55 %, Sun 58 %. Single strokes differ by up to 9 %. The models of Dolan and Benson moved most, by about a tenth of a cycle.
+
+**Palm in the catch and pull, read by eye, 24 December 2026.** The tracker does not mark the hand. For the fourteen swimmers from race and technique films (all except Manaudou, Wellbrock, Wiffen and Horn) the direction of the fingers was read from enlarged frames at arm angles of about 20, 32, 45, 60, 90 and 120 degrees. A reading can be wrong by about 10 degrees, and small steps backwards between stages were levelled out. Dolan and Titmus are weak: the film is blurred, or shows two strokes only.
+
+**Still assumed.** For Mellouli, Thorpe, Titmus, Zhang, Owen, Adrian and Coughlin the entry could not be read often enough, so the time from entry to catch rests on an assumed exit at 71 % of the cycle. The single strokes that could be read in Thorpe, Titmus, Owen and Coughlin lie within 3 % of it. Dan Smith has no timing of his own.
 
 Sjöström, Walsh and Huske (Paris 2024) keep an older trace from few pulls that has not been checked in this way.
 
@@ -113,7 +117,8 @@ Sjöström, Walsh and Huske (Paris 2024) keep an older trace from few pulls that
 - **The front arm waits.** Where both arms can be seen, the front arm is still stretched forward when the other hand finishes, within about 7 degrees of straight ahead. That is catch-up timing.
 - **Depth is much like the ideal model's.** With the hand under the shoulder the wrists pass from 4 cm shallower to 8 cm deeper if the picture is scaled by arm length, and from 9 cm shallower to 5 cm deeper if it is scaled by the trunk. The choice of scale matters as much as the difference between swimmers.
 - **The elbow can be read only roughly.** Against 48 frames judged by eye, the tracker is off by 8 degrees on average. It gives the angle seen in the picture, not the true bend.
+- **The elbow leads the hand a little at mid-pull.** With the hand under the shoulder the forearm leans about 3 to 20 degrees, with the elbow nearer the feet. A slanted camera can create or hide such a lean, so it was checked where the view is square: in the flume Wellbrock's forearm leans about 12 degrees and Horn's about 10. In a race film of Wellbrock from an almost square camera five pulls gave 10 to 19 degrees. This is not a dropped elbow: the forearm stays steep, and the elbow is high in the catch.
 
-**Not measurable from the side:** the sideways path of the hand, the direction of the palm, the true bend of the elbow, body roll, and left against right arm. In the model these come from the ideal.
+**Not measurable from the side:** the sideways path of the hand, the sideways tilt of the palm, the true bend of the elbow, body roll, and left against right arm. In the model these come from the ideal.
 
 All of these are approximations from broadcast video, not laboratory measurements.
