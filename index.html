@@ -92,7 +92,7 @@ input[type=range]{flex:1;min-width:160px}.val{min-width:76px;font-weight:600}
 </nav>
 <div class="wrap">
 <h1>Ideal distance crawl - animated model</h1>
-<p class="sub"><b>Version 24 Dec 2026, update 6.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
+<p class="sub"><b>Version 25 Dec 2026, update 7.</b> Built from the report "Ideal distance crawl model 1500 m and 4 to 6 km". Drag to orbit, scroll to zoom. Orange palm = the side of the hand that presses on the water.</p>
 <div class="stage"><canvas id="c"></canvas>
  <div class="hudL"><b id="phase">-</b><br><span id="cue"></span></div>
  <canvas id="ang"></canvas>
@@ -847,6 +847,15 @@ const AIRNAME={in:'in',hold:'hold',out:'out',blow:'blow'};
 
 // ---------- pose ----------
 // Where the elbow sits during the pull: each pull path carries its own elbow directions in its evenly spaced keys (PULLS), as its author describes or as measured (Suito 2017).
+// consensus models only: the elbow stays high from the catch through the first half of the pull. Traced from side film of 25 swimmers and McCabe's depths (elbow 0.30-0.33 m, wrist 0.51-0.52 m): forearm about 40 deg from upright when the hand is 30 deg below the shoulder, about 11 deg with the hand under the shoulder. Author models and traced swimmers keep their own arms.
+const HE=[[.24,0],[.31,30],[.36,48],[.42,46],[.48,34],[.54,18],[.59,11],[.65,5],[.70,0]],LIFT=[[.36,0],[.44,.008],[.52,.003],[.57,0],[.70,0]];
+const HE_ON=()=>(st.pull==='ideal'||st.pull==='efficient')&&!/^(t_|p_|a_(?!academic|s\d))/.test(st.preset||'');
+const tabl=(R,x)=>{if(x<=R[0][0])return R[0][1];for(let i=1;i<R.length;i++)if(x<=R[i][0]){const u=(x-R[i-1][0])/(R[i][0]-R[i-1][0]),v=u*u*(3-2*u);return R[i-1][1]+(R[i][1]-R[i-1][1])*v}return R[R.length-1][1]};
+function hiE(A){const k=A.ta-Math.floor(A.ta),d=tabl(HE,k),up=tabl(LIFT,k);if(d<=0&&!up)return;const f0=A.W.clone().sub(A.E).normalize();
+ if(up){const W=A.W.clone();W.y+=up;const r=ik(A.sh,W,UA,FA,A.E.clone().sub(A.sh));A.E=r.E;A.W=r.W}
+ const ax=A.W.clone().sub(A.sh).normalize(),r=A.E.clone().sub(A.sh),go=s=>r.clone().applyAxisAngle(ax,s*d*D),q=v=>v.y+.8*v.x,p=go(1),m=go(-1),u=(q(p)-q(m))/(2.56*Math.max(1e-3,Math.sin(d*D))*UA),g=Math.max(-1,Math.min(1,u/.22));A.E=A.sh.clone().add(r.clone().applyAxisAngle(ax,g*d*D));
+ const f1=A.W.clone().sub(A.E).normalize(),Q=new THREE.Quaternion().setFromUnitVectors(f0,f1);
+ const a=A.fing.angleTo(f1),lim=12*D;if(a>lim){const o=A.fing.clone();A.fing.lerp(f1,1-lim/a).normalize();A.n.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(o.normalize(),A.fing))}}
 function pose(T){
  const K=armKeys(),t=wrap(T),o={K};
  const HV=isHav(),peak=HV?.33:K.A+.01,rw=a=>HV?(Math.cos(a)-.15*Math.cos(3*a))/.87:Math.cos(a), // Havriluk: roll held near 45 deg from 1/3 of the pull to the hand under the head (torso outline, Figs 5-3, 5-4)
@@ -914,6 +923,7 @@ const fOf=q=>fd.clone().sub(q.clone().multiplyScalar(fd.dot(q))).normalize();let
   {const aw=ta>tEx?sm((ta-tEx)/.05):ta<.05?1-sm(ta/.05):0;if(aw>0){const n0=n.clone().sub(fd.clone().multiplyScalar(n.dot(fd)));if(n0.length()>.05){n0.normalize();const k=12*D*(ta>tEx?1-sm((ta-.93)/.07):0),f2=fd.clone().multiplyScalar(Math.cos(k)).add(n0.clone().multiplyScalar(Math.sin(k)));
    fing.lerp(f2,aw).normalize();n.lerp(n0,aw).normalize();}}}
   {n.sub(fing.clone().multiplyScalar(n.dot(fing))).normalize();} // fingers and palm turn evenly; the hand slopes back with the forearm, about 5-10 deg past upright, as read from the film of nine swimmers (Samson 2016 p.110 measured 22-27 deg over the last sweep); hs = a swimmer's own hand; Havriluk's drawn hand stays upright
+  if(HE_ON()){const A={sh,E,W,n,fing,ta,elbow:0};hiE(A);if(A.E!==E||A.W!==W){E=A.E;W.copy(A.W);tip.copy(W).add(W.clone().sub(E).normalize().multiplyScalar(HAND));}}
   o[s]={sh,E,W,n,fing,ta,tip,hb};
   const ua=sh.clone().sub(E).normalize(),fa=W.clone().sub(E).normalize();
   o[s].elbow=Math.acos(Math.max(-1,Math.min(1,ua.dot(fa))))/D;
